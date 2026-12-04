@@ -1,13 +1,13 @@
 {
-  "version": "2026.12.04.1628",
-  "releaseTag": "v2026.12.04.1628",
-  "releaseUrl": "https://github.com/SovereignMind-Deutschland/sovereignmind-installer/releases/tag/v2026.12.04.1628",
+  "version": "2026.12.04.2006",
+  "releaseTag": "v2026.12.04.2006",
+  "releaseUrl": "https://github.com/SovereignMind-Deutschland/sovereignmind-installer/releases/tag/v2026.12.04.2006",
   "sha256": {
     "EULA.de.txt": "7cb92e61ba705d4f6d3e6098b119057fc293676384888b9953032f1da22dd684",
-    "SovereignMind-Setup-Minimal-2026.12.04.1628.zip.001": "359faea73ec232f1b8d8f3ffcc6245ba8971e5735506b3757cc1cb90599233c3",
-    "sovereignmind-installer-minimal_2026.12.04.1628_amd64.run": "0c604f9f6660fe2c331eb6e2345773e32c1678141471b40b5549e3d1adbce0a7",
-    "sovereignmind-installer-minimal_2026.12.04.1628_amd64.run.part01": "0c604f9f6660fe2c331eb6e2345773e32c1678141471b40b5549e3d1adbce0a7",
-    "sovereignmind-installer-minimal_2026.12.04.1628_x86_64.run": "c1e57ec60e56a727f0f324c7995f324c2bbdd034219d85445219d56b0ecdf222",
-    "sovereignmind-installer-minimal_2026.12.04.1628_x86_64.run.part01": "c1e57ec60e56a727f0f324c7995f324c2bbdd034219d85445219d56b0ecdf222"
+    "SovereignMind-Setup-Minimal-2026.12.04.2006.zip.001": "60fbe7bb1b49233d20d932454854c49cadf29f0c9658ebad1bc09059ba6dd580",
+    "sovereignmind-installer-minimal_2026.12.04.2006_amd64.run": "f66d84d7d78d81e03f3519b9a065716fcab34bd9682956f0b3f8d3b40de3b391",
+    "sovereignmind-installer-minimal_2026.12.04.2006_amd64.run.part01": "f66d84d7d78d81e03f3519b9a065716fcab34bd9682956f0b3f8d3b40de3b391",
+    "sovereignmind-installer-minimal_2026.12.04.2006_x86_64.run": "e074f82af7c1cce7f0187dbd92afdd425bd970207dc5c1d952fb827f25811863",
+    "sovereignmind-installer-minimal_2026.12.04.2006_x86_64.run.part01": "e074f82af7c1cce7f0187dbd92afdd425bd970207dc5c1d952fb827f25811863"
   }
 }
