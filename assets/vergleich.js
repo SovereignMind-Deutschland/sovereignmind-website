@@ -103,8 +103,8 @@
     if (!form || !out) return;
     var fN = document.getElementById('calc-n'), fQ = document.getElementById('calc-q'), fL = document.getElementById('calc-l');
     function num(input, min, max, dflt) {
-      var v = parseFloat(String(input.value).replace(',', '.'));
-      if (!isFinite(v)) return dflt;
+      var v = Number.parseFloat(String(input.value).replace(',', '.'));
+      if (!Number.isFinite(v)) return dflt;
       return Math.min(max, Math.max(min, v));
     }
     function update() {
@@ -158,7 +158,7 @@
     }).then(function (data) {
       cfg = data;
       var d = new Date(cfg.stand + 'T00:00:00');
-      fill('[data-stand]', isNaN(d) ? cfg.stand : d.toLocaleDateString(SM.en ? 'en-US' : 'de-DE', { month: 'long', year: 'numeric' }));
+      fill('[data-stand]', Number.isNaN(d.getTime()) ? cfg.stand : d.toLocaleDateString(SM.en ? 'en-US' : 'de-DE', { month: 'long', year: 'numeric' }));
       cfg.zeitraeume.forEach(function (m) { renderTable(host, m); });
       renderCalc();
       renderSources();

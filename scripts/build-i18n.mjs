@@ -63,7 +63,7 @@ export function pflegeDeutsch(page, html) {
   let out = html;
   const sw = switcher(page, 'de');
   if (SW_RE.test(out)) out = out.replace(SW_RE, () => sw);
-  else out = out.replace(/(\n\s*)(<a class="btn" href="download\.html"[^>]*>)/, (m, ws, a) => `${ws}${sw}${ws}${a}`);
+  else out = out.replace(/(\n[ \t]*)(<a class="btn" href="download\.html"[^>]*>)/, (m, ws, a) => `${ws}${sw}${ws}${a}`);
   out = out.replace(ALT_RE, '');
   const alt = alternates(page);
   if (alt) out = out.replace(/(<link rel="canonical" href="[^"]+">)/, (m) => `${m}\n  ${alt}`);
@@ -71,7 +71,7 @@ export function pflegeDeutsch(page, html) {
 }
 
 /** Zerlegt HTML in Tags/Kommentare/Skripte und Text. */
-const TOKEN = /(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/;
+const TOKEN = /(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^<>]+>)/;
 
 const VOID = new Set(['br', 'img', 'link', 'meta', 'input', 'source', 'track', 'hr', 'col', 'wbr', 'area', 'base']);
 /** Elemente, die selbst Absätze/Blöcke sind: enthält ein Element eines davon, wird in die Kinder abgestiegen. */
@@ -97,10 +97,10 @@ function attrs(t, name, tr) {
 export function uebersetze(page, html, map, fehlend) {
   const tr = (text) => {
     const key = norm(text);
-    const plain = norm(key.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' '));
+    const plain = norm(key.replace(/<[^<>]+>/g, ' ').replace(/&nbsp;/g, ' '));
     if (!key || SAME.test(plain) || /^<(code|kbd|samp)\b[^>]*>[^<]*<\/\1>$/.test(key)) return text;
     if (!Object.hasOwn(map, key)) { fehlend.add(`${page}: ${key}`); return text; }
-    return text.match(/^\s*/)[0] + map[key] + text.match(/\s*$/)[0];
+    return text.slice(0, text.length - text.trimStart().length) + map[key] + text.slice(text.trimEnd().length);
   };
   const tok = html.split(TOKEN); // gerade Indizes: Text, ungerade: Tags/Kommentare/Skripte
 
@@ -121,32 +121,34 @@ export function uebersetze(page, html, map, fehlend) {
 
   const out = [];
   const run = (from, to) => {
-    for (let i = from; i < to; i++) {
+    const schritt = (i) => {
       const t = tok[i];
-      if (i % 2 === 0) { out.push(t.trim() ? tr(t) : t); continue; }
-      if (t.startsWith('<!--') || /^<style\b/i.test(t)) { out.push(t); continue; }
-      if (/^<script\b/i.test(t)) { out.push(/type="application\/ld\+json"/.test(t) ? ldJson(t, page, map, fehlend) : t); continue; }
+      if (i % 2 === 0) { out.push(t.trim() ? tr(t) : t); return i; }
+      if (t.startsWith('<!--') || /^<style\b/i.test(t)) { out.push(t); return i; }
+      if (/^<script\b/i.test(t)) { out.push(/type="application\/ld\+json"/.test(t) ? ldJson(t, page, map, fehlend) : t); return i; }
       const o = /^<([a-zA-Z0-9-]+)/.exec(t);
-      if (!o) { out.push(t); continue; } // schließendes Tag ohne Gegenstück (z. B. von einem übersprungenen Element)
+      if (!o) { out.push(t); return i; } // schließendes Tag ohne Gegenstück (z. B. von einem übersprungenen Element)
       const name = o[1].toLowerCase();
-      if (/class="lang-switch"/.test(t)) { const e = schliesse(i, name); out.push(tok.slice(i, e + 1).join('')); i = e; continue; }
-      if (VOID.has(name) || /\/>$/.test(t)) { out.push(attrs(t, name, tr)); continue; }
+      if (/class="lang-switch"/.test(t)) { const e = schliesse(i, name); out.push(tok.slice(i, e + 1).join('')); return e; }
+      if (VOID.has(name) || /\/>$/.test(t)) { out.push(attrs(t, name, tr)); return i; }
       const end = schliesse(i, name);
-      if (end < 0) { out.push(attrs(t, name, tr)); continue; }
+      if (end < 0) { out.push(attrs(t, name, tr)); return i; }
       out.push(attrs(t, name, tr));
-      if (name === 'pre' || name === 'textarea') { out.push(tok.slice(i + 1, end + 1).join('')); i = end; continue; }
+      if (name === 'pre' || name === 'textarea') { out.push(tok.slice(i + 1, end + 1).join('')); return end; }
       let block = false;
       for (let j = i + 2; j < end && !block; j += 2) {
         const c = /^<([a-zA-Z0-9-]+)/.exec(tok[j]);
         if (c && BLOCKISH.has(c[1].toLowerCase())) block = true;
         if (/^<script\b/i.test(tok[j])) block = true;
       }
-      if (block) { run(i + 1, end + 1); i = end; continue; }
+      if (block) { run(i + 1, end + 1); return end; }
       // Einheit: Inhalt bis zum schließenden Tag als Ganzes übersetzen (Inline-Markup bleibt im Text)
       out.push(tr(tok.slice(i + 1, end).join('')));
       out.push(tok[end]);
-      i = end;
-    }
+      return end;
+    };
+    let i = from;
+    while (i < to) i = schritt(i) + 1;
   };
   run(0, tok.length);
   return out.join('');
@@ -155,14 +157,14 @@ export function uebersetze(page, html, map, fehlend) {
 function ldJson(t, page, map, fehlend) {
   const m = /^(<script[^>]*>)([\s\S]*?)(<\/script>)$/.exec(t);
   let obj;
-  try { obj = JSON.parse(m[2].replace(/\{\{([A-Z_]+)\}\}/g, '\u0001$1\u0002')); } catch { return t; }
+  try { obj = JSON.parse(m[2].replace(/\{\{([A-Z_]+)\}\}/g, '\uE000$1\uE001')); } catch { return t; }
   const walk = (o) => {
     for (const k of Object.keys(o)) {
       const v = o[k];
       if (typeof v === 'string') {
         if (k === 'inLanguage') o[k] = 'en';
         else if (k === 'url' || k === 'item') o[k] = v.startsWith(BASE) ? enUrl(v) : v;
-        else if (k === 'description' || k === 'text' || (k === 'name' && !/\u0001/.test(v))) {
+        else if (k === 'description' || k === 'text' || (k === 'name' && !/\uE000/.test(v))) {
           const key = norm(v);
           if (Object.hasOwn(map, key)) o[k] = map[key];
           else if (!SAME.test(key)) fehlend.add(`${page}: ${key}`);
@@ -171,7 +173,7 @@ function ldJson(t, page, map, fehlend) {
     }
   };
   walk(obj);
-  const text = JSON.stringify(obj, null, 2).replace(/\n/g, '\n  ').replace(/\u0001([A-Z_]+)\u0002/g, '{{$1}}');
+  const text = JSON.stringify(obj, null, 2).replace(/\n/g, '\n  ').replace(/\uE000([A-Z_]+)\uE001/g, '{{$1}}');
   return `${m[1]}\n  ${text}\n  ${m[3]}`;
 }
 
@@ -269,7 +271,7 @@ function main() {
   }
   if (!existsSync(join(root, 'sitemap.xml')) || lesen('sitemap.xml') !== sitemap()) writes.push(['sitemap.xml', sitemap()]);
   if (args.includes('--missing')) {
-    for (const f of [...fehlend].sort()) console.log(f);
+    for (const f of [...fehlend].sort((x, y) => x.localeCompare(y))) console.log(f);
     console.error(`${fehlend.size} Texte ohne Übersetzung`);
     process.exit(fehlend.size ? 1 : 0);
   }

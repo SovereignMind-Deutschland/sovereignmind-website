@@ -78,7 +78,7 @@
     var body = document.querySelector('[data-sha256-rows]');
     var box = document.querySelector('[data-sha256-box]');
     if (!body || !box || !sums || typeof sums !== 'object') return;
-    var names = Object.keys(sums).filter(function (n) { return /^[0-9a-f]{64}$/i.test(String(sums[n])); }).sort();
+    var names = Object.keys(sums).filter(function (n) { return /^[0-9a-f]{64}$/i.test(String(sums[n])); }).sort(function (x, y) { return x.localeCompare(y); });
     if (!names.length) return;
     names.forEach(function (name) {
       var row = document.createElement('tr');
@@ -98,7 +98,7 @@
   var hasDownloadUi = document.querySelector('[data-release-url], [data-version]');
   if (hasDownloadUi && window.fetch) {
     fetch(DOWNLOADS_JSON, { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
       .then(function (d) {
         d = d || {};
         var version = typeof d.version === 'string' ? d.version.trim() : '';
@@ -326,8 +326,8 @@
           if (!e.isIntersecting) return;
           co.unobserve(e.target);
           var el = e.target;
-          var end = parseInt(el.getAttribute('data-count'), 10);
-          if (!isFinite(end)) return;
+          var end = Number.parseInt(el.getAttribute('data-count'), 10);
+          if (!Number.isFinite(end)) return;
           var text = el.textContent;
           var start = null;
           var step = function (t) {

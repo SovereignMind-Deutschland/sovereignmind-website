@@ -57,7 +57,7 @@
   /* ---------- Markdown-Teilsatz (ohne HTML-Durchlass) ---------- */
 
   function inline(parent, text) {
-    var re = /(`[^`]+`)|(\*\*[^*]+\*\*)|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var re = /(`[^`]{1,500}`)|(\*\*[^*]{1,500}\*\*)|\[([^\]]{1,500})\]\(([^)\s]{1,2000})\)/g;
     var last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
@@ -100,8 +100,8 @@
         box.appendChild(pre);
         continue;
       }
-      var h = /^(#{1,6})\s+(.*)$/.exec(line);
-      var li = /^\s*[-*]\s+(.*)$/.exec(line);
+      var h = /^(#{1,6})\s+(\S.*)$/.exec(line);
+      var li = /^\s*[-*]\s+(\S.*)$/.exec(line);
       if (h) {
         flushPara(); flushList();
         var hh = el('h' + Math.min(6, h[1].length + 3));
@@ -357,13 +357,23 @@
   function store(key, val) { try { localStorage.setItem(key, val); } catch (e) { /* ohne Speicher weiter */ } }
   function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-  function baseUrl() { return (state.base || DEFAULT_BASE).replace(/\/+$/, ''); }
+  function stripTrailingChar(s, ch) {
+    var end = s.length;
+    while (end > 0 && s[end - 1] === ch) end--;
+    return s.slice(0, end);
+  }
+  // Entfernt den Hinweis „Den vollständigen Ablauf …“ in der letzten Zeile samt vorangehenden Zeilenumbrüchen.
+  function stripFlowHint(s) {
+    var i = s.indexOf('Den vollständigen Ablauf', s.lastIndexOf('\n') + 1);
+    return i < 0 ? s : stripTrailingChar(s.slice(0, i), '\n');
+  }
+  function baseUrl() { return stripTrailingChar(state.base || DEFAULT_BASE, '/'); }
 
   // Beschreibt einen Aufruf: Methode, Pfad mit Platzhaltern, Query, Header, Body.
   function callOf(it) {
     var op = it.op;
     var params = (op.parameters || []).map(function (p) { return deref(p) || p; });
-    var path = it.path.replace(/\{([^}]+)\}/g, function (m, n) { return '<' + n + '>'; });
+    var path = it.path.replace(/\{([^}]{1,200})\}/g, function (m, n) { return '<' + n + '>'; });
     var query = params.filter(function (p) { return p.in === 'query' && p.required; })
       .map(function (p) { var v = sample(p.schema, null, 0, p.name); return [p.name, v == null ? '' : String(v)]; });
     var call = { method: it.method.toUpperCase(), path: path, query: query, auth: !it.open, json: null, form: false, accept: null };
@@ -616,7 +626,7 @@
       box.appendChild(s2);
     }
     var s3 = section('Antworten');
-    var codes = Object.keys(op.responses || {}).sort();
+    var codes = Object.keys(op.responses || {}).sort(function (x, y) { return x.localeCompare(y); });
     codes.forEach(function (code) {
       var r = deref(op.responses[code]) || {};
       var card = el('div', 'api-resp api-resp-' + code.charAt(0));
@@ -785,7 +795,7 @@
 
   function renderIntro(downloads, modified) {
     var info = spec.info || {};
-    var desc = String(info.description || '').replace(/\n*Den vollständigen Ablauf[^\n]*$/, '');
+    var desc = stripFlowHint(String(info.description || ''));
     var host = $('api-intro-desc');
     host.appendChild(markdown(desc));
     var more = el('p');
@@ -798,7 +808,7 @@
     var parts = [];
     if (downloads && downloads.version) parts.push('Aktuelle Version der Software: ' + downloads.version);
     if (info.version) parts.push('API-Version: ' + info.version);
-    if (modified && !isNaN(modified.getTime())) parts.push('Stand der Beschreibung: ' + modified.toLocaleDateString('de-DE'));
+    if (modified && !Number.isNaN(modified.getTime())) parts.push('Stand der Beschreibung: ' + modified.toLocaleDateString('de-DE'));
     $('api-stand').textContent = parts.join(' · ');
   }
 

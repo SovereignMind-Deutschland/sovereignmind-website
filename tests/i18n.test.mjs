@@ -170,3 +170,21 @@ test('pages.yml: en/ wird veröffentlicht, i18n/ nicht, Platzhalter von en/index
   assert.match(wf, /_site\/en\/index\.html/);
   assert.ok(!/--exclude=\.\/en\b/.test(wf));
 });
+
+// Aufruf des Skripts selbst (Unterprozess): --check ist grün, --missing meldet keine Lücken, ein Lauf ohne Argument ändert nichts.
+test('build-i18n.mjs: --check, --missing und der Lauf ohne Änderungen', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const skript = join(root, 'scripts/build-i18n.mjs');
+  const lauf = (...args) => spawnSync(process.execPath, [skript, ...args], { cwd: root, encoding: 'utf8' });
+
+  const check = lauf('--check');
+  assert.equal(check.status, 0, check.stderr);
+  assert.match(check.stdout, /aktuell/);
+
+  const missing = lauf('--missing');
+  assert.equal(missing.status, 0, missing.stdout + missing.stderr);
+
+  const normal = lauf();
+  assert.equal(normal.status, 0, normal.stderr);
+  assert.match(normal.stdout, /Nichts zu tun/);
+});

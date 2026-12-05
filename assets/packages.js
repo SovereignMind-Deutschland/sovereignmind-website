@@ -22,7 +22,7 @@
   }
 
   function parseVersion(v) {
-    return String(v || '').split(/[.\-+]/).map(function (p) { var n = parseInt(p, 10); return isNaN(n) ? 0 : n; });
+    return String(v || '').split(/[.\-+]/).map(function (p) { var n = Number.parseInt(p, 10); return Number.isNaN(n) ? 0 : n; });
   }
   function cmpVersion(a, b) {
     var x = parseVersion(a), y = parseVersion(b), n = Math.max(x.length, y.length);
@@ -35,7 +35,7 @@
 
   function mb(bytes) {
     var n = Number(bytes);
-    if (!isFinite(n) || n <= 0) return '–';
+    if (!Number.isFinite(n) || n <= 0) return '–';
     return (n / 1048576).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
   }
 
@@ -116,7 +116,14 @@
       p.textContent = text;
       return p;
     }
-    var short = text.slice(0, DESC_MAX).replace(/\s+\S*$/, '') + ' …';
+    var cut = text.slice(0, DESC_MAX);
+    var e = cut.length;
+    while (e > 0 && !/\s/.test(cut[e - 1])) e--;
+    if (e > 0) {
+      while (e > 0 && /\s/.test(cut[e - 1])) e--;
+      cut = cut.slice(0, e);
+    }
+    var short = cut + ' …';
     var open = false;
     function paint() {
       p.textContent = open ? text : short;
