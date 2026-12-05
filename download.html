@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Herunterladen – SovereignMind</title>
-  <meta name="description" content="SovereignMind installieren: ein Befehl für Windows und Linux, ohne Docker.">
+  <meta name="description" content="SovereignMind installieren: ein Befehl für Windows und Linux, macOS per Archiv, ohne Docker.">
   <link rel="canonical" href="https://sovereignmind-deutschland.github.io/sovereignmind-website/download.html">
   <link rel="alternate" hreflang="de" href="https://sovereignmind-deutschland.github.io/sovereignmind-website/download.html">
   <link rel="alternate" hreflang="en" href="https://sovereignmind-deutschland.github.io/sovereignmind-website/en/download.html">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="SovereignMind">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Herunterladen – SovereignMind">
-  <meta property="og:description" content="SovereignMind installieren: ein Befehl für Windows und Linux, ohne Docker.">
+  <meta property="og:description" content="SovereignMind installieren: ein Befehl für Windows und Linux, macOS per Archiv, ohne Docker.">
   <meta property="og:url" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/download.html">
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="SovereignMind: Der KI-Assistent, der Ihre Daten nie verlässt">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Herunterladen – SovereignMind">
-  <meta name="twitter:description" content="SovereignMind installieren: ein Befehl für Windows und Linux, ohne Docker.">
+  <meta name="twitter:description" content="SovereignMind installieren: ein Befehl für Windows und Linux, macOS per Archiv, ohne Docker.">
   <meta name="twitter:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <script type="application/ld+json">
   {
@@ -82,6 +82,7 @@
     <div class="tabs" role="tablist" aria-label="Betriebssystem">
       <button class="tab" role="tab" id="tab-windows" data-os="windows" aria-controls="panel-windows" aria-selected="false">Windows</button>
       <button class="tab" role="tab" id="tab-linux" data-os="linux" aria-controls="panel-linux" aria-selected="false">Linux</button>
+      <button class="tab" role="tab" id="tab-macos" data-os="macos" aria-controls="panel-macos" aria-selected="false">macOS</button>
     </div>
 
     <!-- Windows -->
@@ -283,6 +284,31 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
 
     </div>
 
+    <!-- macOS -->
+    <div class="panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" hidden>
+      <h2 id="macos-variante">Minimal: Archiv laden, prüfen, installieren</h2>
+      <p>Für Macs mit Apple Silicon (M1 oder neuer). Es gibt keinen Einzeiler: Das Archiv ist nicht signiert oder notarisiert (kein Apple-Developer-Konto). Wird es mit <code>curl</code> im Terminal geladen, trägt es kein Quarantäne-Merkmal und Gatekeeper fragt nicht nach. Terminal öffnen und der Reihe nach ausführen:</p>
+      <div class="cmd"><pre><code data-cmd="macos"></code></pre><button type="button" data-copy="macos">Kopieren</button></div>
+      <p>Das Skript <code>install.sh</code> fragt zu Beginn das Administrator-Passwort ab (<code>sudo</code>), zeigt den <a href="#eula">Endnutzer-Lizenzvertrag</a> zur Bestätigung, richtet die Dienste als <code>launchd</code>-Dienste ein und installiert das Kommando <code>sovereignmind</code>. Die KI-Modelle werden beim Installieren geladen (<code>huggingface.co</code> muss erreichbar sein). Ohne Netz bleibt die Installation gültig; die Modelle lassen sich später mit <code>sudo sovereignmind models load</code> nachholen.</p>
+      <details>
+        <summary>Deinstallieren</summary>
+        <p>Im entpackten Ordner: <code>sudo bash uninstall.sh</code> entfernt Dienste und Programme, Ihre Daten bleiben. <code>--purge</code> löscht zusätzlich Daten, Konfiguration und den Dienstbenutzer.</p>
+        <div class="cmd"><pre><code data-cmd="macos-lesen"></code></pre><button type="button" data-copy="macos-lesen">Kopieren</button></div>
+      </details>
+
+      <h2>Voraussetzungen</h2>
+      <ul class="req">
+        <li>Apple Silicon (arm64), macOS 14 oder neuer. Intel-Macs werden nicht unterstützt.</li>
+        <li>Administrator-Rechte (<code>sudo</code>)</li>
+        <li>Platz: ca. 6&nbsp;GB frei, dazu ca. 11&nbsp;GB für die Modelle</li>
+        <li>Empfohlen: 16&nbsp;GB Arbeitsspeicher (Unified Memory). Mit 8&nbsp;GB läuft es, aber Antworten können langsam sein; der Installer weist darauf hin.</li>
+      </ul>
+      <p class="muted">Die macOS-Fassung ist neu und noch nicht vollständig abgenommen: Weboberfläche mit Anmeldung, Dokumente hochladen und Fragen stellen sind auf dem Mac noch nicht durchgetestet. Der Hardware-Agent (Tray-App) gibt es nur unter Windows.</p>
+
+      <h2 id="macos-kommando">Bedienung auf der Kommandozeile</h2>
+      <p>Wie unter Linux installiert das Paket das Kommando <code>sovereignmind</code> (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Befehle mit Rechtebedarf rufen selbst <code>sudo</code> auf; die Befehlstabelle steht im Linux-Reiter.</p>
+    </div>
+
     <h2 id="demo">Demo (ohne Lizenz, 24 Stunden)</h2>
     <p>Zum Ausprobieren braucht es <strong>keinen eigenen Installer</strong>. Nach der Installation fragt die App beim ersten Aufruf:
       <strong>„Demo starten“</strong> oder <strong>„Mit Lizenz einrichten“</strong>. Die Demo läuft ohne Lizenzschlüssel, ist dieselbe Software mit festen
@@ -295,16 +321,16 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
       <li><strong>Mit Schlüssel freischalten:</strong> Hat Ihnen der Anbieter ausdrücklich einen Lizenzschlüssel ausgestellt, schaltet er die Demo-Installation frei. Dabei wählen Sie, ob die Daten der Demo übernommen oder gelöscht werden. Eine zweite Installation oder ein Deinstallieren ist nicht nötig.</li>
       <li>Gleiche Größe und gleiche Voraussetzungen wie oben (die Modelle werden geladen).</li>
     </ul>
-    <p>Installation und Download wie oben unter Windows bzw. Linux. Den <a href="#eula">Endnutzer-Lizenzvertrag</a> bestätigen Sie zweimal: im Installer und in der App, beim Start der Demo bzw. bei der Einrichtung.</p>
+    <p>Installation und Download wie oben unter Windows, Linux bzw. macOS. Den <a href="#eula">Endnutzer-Lizenzvertrag</a> bestätigen Sie zweimal: im Installer und in der App, beim Start der Demo bzw. bei der Einrichtung.</p>
 
     <h2 id="eula">Endnutzer-Lizenzvertrag</h2>
-    <p>Bei der Installation ist der Endnutzer-Lizenzvertrag (EULA) zu bestätigen. Das Windows-Skript <code>install.ps1</code> zeigt ihn vor der Installation und fragt im Terminal (oder vorab mit <code>-AcceptEula</code>), das Linux-Bundle fragt per Konfigurationsdialog (oder vorab mit <code>--accept-eula</code>). Ohne Zustimmung wird nicht installiert. Die EULA liegt derzeit nur als <strong>Entwurf</strong> vor und ist noch nicht juristisch geprüft; derselbe Hinweis steht oben auf dieser Seite und in der App.</p>
+    <p>Bei der Installation ist der Endnutzer-Lizenzvertrag (EULA) zu bestätigen. Das Windows-Skript <code>install.ps1</code> zeigt ihn vor der Installation und fragt im Terminal (oder vorab mit <code>-AcceptEula</code>), das macOS-Skript <code>install.sh</code> fragt im Terminal (oder vorab mit <code>--accept-eula</code>), das Linux-Bundle fragt per Konfigurationsdialog (oder vorab mit <code>--accept-eula</code>). Ohne Zustimmung wird nicht installiert. Die EULA liegt derzeit nur als <strong>Entwurf</strong> vor und ist noch nicht juristisch geprüft; derselbe Hinweis steht oben auf dieser Seite und in der App.</p>
 
     <h2>Nach der Installation</h2>
     <ol class="steps">
       <li>App öffnen: <a href="http://localhost:5043" rel="noopener">http://localhost:5043</a> (der Port ist bei der Installation wählbar) oder, wenn <a href="#https">HTTPS</a> eingerichtet ist, unter <code>https://chat.example.de</code> (Ihr Name)</li>
       <li>Beim ersten Aufruf zeigt die App eine Willkommensseite: <strong>„Demo starten“</strong> (ohne Schlüssel, 24 Stunden) oder <strong>„Mit Lizenz einrichten“</strong> (Lizenzschlüssel, Unternehmen und Admin-Passwort; die Aktivierung läuft offline).</li>
-      <li>Alles läuft als Dienst im Hintergrund und startet mit dem Rechner. Status und Steuerung: Tray-App (Windows) bzw. <code>sovereignmind status</code> (Linux).</li>
+      <li>Alles läuft als Dienst im Hintergrund und startet mit dem Rechner. Status und Steuerung: Tray-App (Windows) bzw. <code>sovereignmind status</code> (Linux, macOS).</li>
     </ol>
 
     <h2 id="https">HTTPS im Netzwerk</h2>

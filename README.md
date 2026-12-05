@@ -7,7 +7,7 @@ Statische Seite ohne Build-Schritt, ausgeliefert über GitHub Pages.
 | `index.html` | Produkt, Funktionen, Assistenten, Architektur, **Betrieb im Alltag** (Tray-App, Linux-Kommando `sovereignmind` mit Mock von `status`), **Demo-Video** (`assets/video/`: MP4, Titelbild, deutsche Untertitel als VTT), Screenshots, Kontakt |
 | `install.sh`, `install.ps1` | Skripte der Einzeiler (`curl -fsSL …/install.sh \| sh`, `irm …/install.ps1 \| iex`); **Kopie** aus dem Hauptprojekt, nicht von Hand ändern (siehe Pflege) |
 | `schnellstart.html` | Schnellstart in sieben Schritten (Voraussetzungen, Installieren, Demo und Modelle, Dokumente, erste Frage, Anpassen, Weiter) mit Fortschrittsanzeige, Kopier-Knöpfen und HowTo-Schema; englisch `en/schnellstart.html`; Test `tests/schnellstart.test.mjs` |
-| `download.html` | Installation für Windows und Linux: Einzeiler für die minimale Variante (aus dem GitHub-Release), **Demo** (eine Software, Wahl beim ersten Start; ohne Lizenz, 24 Stunden, nur localhost; Abschnitt `#demo`), Prüfsummen der aktuellen Version, Update, Befehlsübersicht des Linux-Kommandos |
+| `download.html` | Installation für Windows, Linux und macOS (Reiter; macOS ohne Einzeiler: Archiv laden, prüfen, `install.sh`): Einzeiler für die minimale Variante (aus dem GitHub-Release), **Demo** (eine Software, Wahl beim ersten Start; ohne Lizenz, 24 Stunden, nur localhost; Abschnitt `#demo`), Prüfsummen der aktuellen Version, Update, Befehlsübersicht des Linux-Kommandos |
 | `wissenspakete.html` | Katalog der Wissenspakete aus `packages/index.json` |
 | `vergleich.html` | Sachlicher Vergleich lokal/Cloud, Kostenbeispiel und Rechner aus `assets/kosten.json` (Quellen und Prüfliste: im Hauptprojekt zu klären, `Support/docs/vergleich/` gibt es dort nicht mehr) |
 | `api.html` | API-Dokumentation aus `assets/api/openapi.json`: Einleitung, Ablauf, Endpunkte mit Parametern, Antworten und Codebeispielen (curl, C#, Python, JavaScript), Datentypen; Renderer `assets/api-doku.js`, Stile `assets/api-doku.css` |
@@ -57,7 +57,7 @@ Die Seite folgt dem Auftritt „Obsidian“ (Plan: `Support/docs/pläne/design-r
   `version`, `releaseTag` (`v<version>`), `releaseUrl` (Release-Seite auf GitHub, für die manuelle Variante).
   Links müssen mit `https://` beginnen. Fehlt ein Link, blendet der Knopf sich aus. Die Einzeiler brauchen die Datei nicht:
   sie fragen die neueste Version selbst bei GitHub ab. Das ist der letzte Schritt des Release-Ablaufs (`Support/docs/installer-lokal-bauen.md` im Hauptprojekt, `publish-release.sh`).
-  Im Release liegen die Dateien der minimalen Variante: Windows-Paket (`SovereignMind-Setup-Minimal-<Version>.zip.NNN`), Linux-Bundle (`sovereignmind-installer-minimal_<Version>_amd64.run.partNN`) und `SHA256SUMS.txt`.
+  Im Release liegen die Dateien der minimalen Variante: Windows-Paket (`SovereignMind-Setup-Minimal-<Version>.zip.NNN`), Linux-Bundle (`sovereignmind-installer-minimal_<Version>_amd64.run.partNN`), macOS-Archiv (`sovereignmind-<Version>-macos-arm64.tar.gz`, Apple Silicon, nicht signiert) und `SHA256SUMS.txt`.
   Die manuellen Befehle in `assets/app.js` mit dem README des Installer-Repos abgleichen.
 - **Demo:** Es gibt nur **eine** Software und einen Installer. Der Abschnitt `#demo` in `download.html` beschreibt, was beim ersten Start
   zur Wahl steht („Demo starten“ oder „Mit Lizenz einrichten“), die Grenzen (24 Stunden, ein Sitzplatz, nur localhost, Löschung, Neustart

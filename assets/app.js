@@ -8,9 +8,18 @@
   var SITE = 'https://sovereignmind-deutschland.github.io/sovereignmind-website/';
   var PS1 = SITE + 'install.ps1';
   var SH = SITE + 'install.sh';
+  var REL = 'https://github.com/sovereignmind-deutschland/sovereignmind-installer/releases/download';
   var COMMANDS = {
     windows: 'irm ' + PS1 + ' | iex',
-    linux: 'curl -fsSL ' + SH + ' | sh'
+    linux: 'curl -fsSL ' + SH + ' | sh',
+    // macOS: kein Einzeiler (Skript-Installer ohne Signatur, kein Developer-Konto): Archiv laden, prüfen, entpacken, installieren.
+    macos: [
+      'curl -fLO ' + REL + '/v<Version>/sovereignmind-<Version>-macos-arm64.tar.gz',
+      'curl -fLO ' + REL + '/v<Version>/SHA256SUMS.txt',
+      'grep macos-arm64 SHA256SUMS.txt | shasum -a 256 -c',
+      'tar xzf sovereignmind-<Version>-macos-arm64.tar.gz',
+      'cd sovereignmind-<Version>-macos-arm64 && bash install.sh'
+    ].join('\n')
   };
   // Öffentlicher minisign-Schlüssel für SHA256SUMS.txt.minisig, derselbe wie in install.sh und install.ps1 (Zeile 2 von minisign.pub).
   // Leer, solange der Schlüssel noch nicht erzeugt ist: dann bleibt [data-minisign] ausgeblendet und [data-minisign-missing] sichtbar.
@@ -34,6 +43,7 @@
       'sha256sum -c --ignore-missing SHA256SUMS.txt',
       'sudo bash sovereignmind-installer-minimal_<Version>_amd64.run'
     ].join('\n'),
+    'macos-lesen': 'sudo bash uninstall.sh',
     'signatur-linux': 'minisign -Vm SHA256SUMS.txt -P <Schlüssel>',
     'signatur-windows': 'minisign.exe -Vm SHA256SUMS.txt -P <Schlüssel>',
     'linux-manuell-voll': [
@@ -129,7 +139,7 @@
   }
   if (tabs.length) {
     var fromHash = location.hash.replace('#', '');
-    var detected = /Win/i.test(navigator.userAgent) ? 'windows' : 'linux';
+    var detected = /Win/i.test(navigator.userAgent) ? 'windows' : (/Macintosh/i.test(navigator.userAgent) ? 'macos' : 'linux');
     select(fromHash in COMMANDS ? fromHash : detected, false);
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () {
