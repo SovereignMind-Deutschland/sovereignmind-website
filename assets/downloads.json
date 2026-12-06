@@ -1,14 +1,14 @@
 {
-  "version": "2026.12.06.0640",
-  "releaseTag": "v2026.12.06.0640",
-  "releaseUrl": "https://github.com/SovereignMind-Deutschland/sovereignmind-installer/releases/tag/v2026.12.06.0640",
+  "version": "2026.12.06.0727",
+  "releaseTag": "v2026.12.06.0727",
+  "releaseUrl": "https://github.com/SovereignMind-Deutschland/sovereignmind-installer/releases/tag/v2026.12.06.0727",
   "sha256": {
     "EULA.de.txt": "7cb92e61ba705d4f6d3e6098b119057fc293676384888b9953032f1da22dd684",
-    "SovereignMind-Setup-Minimal-2026.12.06.0640.zip.001": "6211c27e18cebf5bd2200eff2fb9d19866db9cd858cc5f33c17b3f50a98161e5",
-    "sovereignmind-2026.12.06.0640-macos-arm64.tar.gz": "32d92fca995c64e78f01790ec393fd95f4f3beca58dc5bd2ac2fe4e14261cbd8",
-    "sovereignmind-installer-minimal_2026.12.06.0640_amd64.run": "315c9f4fc0bf1eb8445e1bea09b49a7bf8e7c30a9bf24a81c0b386b129b94df2",
-    "sovereignmind-installer-minimal_2026.12.06.0640_amd64.run.part01": "315c9f4fc0bf1eb8445e1bea09b49a7bf8e7c30a9bf24a81c0b386b129b94df2",
-    "sovereignmind-installer-minimal_2026.12.06.0640_x86_64.run": "950eb902e391f111c6a1bc086aac16f0511fdf40599733e5f7bdbe8a20eec152",
-    "sovereignmind-installer-minimal_2026.12.06.0640_x86_64.run.part01": "950eb902e391f111c6a1bc086aac16f0511fdf40599733e5f7bdbe8a20eec152"
+    "SovereignMind-Setup-Minimal-2026.12.06.0727.zip.001": "81e188fe4cfbf643838cb012061c102610cd9e516a3b14327e3ca09731b1a595",
+    "sovereignmind-2026.12.06.0727-macos-arm64.tar.gz": "ac46981c54520759f4c672f8b00e0233b8d86a02cd0cf46dac8155175310737b",
+    "sovereignmind-installer-minimal_2026.12.06.0727_amd64.run": "ac8a6b8b09cdb78804348791c8b8c280b76672c0aa2f6a2cbff48570f2ed2d29",
+    "sovereignmind-installer-minimal_2026.12.06.0727_amd64.run.part01": "ac8a6b8b09cdb78804348791c8b8c280b76672c0aa2f6a2cbff48570f2ed2d29",
+    "sovereignmind-installer-minimal_2026.12.06.0727_x86_64.run": "18e8b345de8580f353965ede188cb57d2acf80d6e743db686f8e9b3336e76c3c",
+    "sovereignmind-installer-minimal_2026.12.06.0727_x86_64.run.part01": "18e8b345de8580f353965ede188cb57d2acf80d6e743db686f8e9b3336e76c3c"
   }
 }
