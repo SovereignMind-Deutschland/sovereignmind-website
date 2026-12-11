@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SovereignMind: the AI assistant that never lets your data leave">
+  <meta property="og:image:alt" content="SovereignMind: The AI assistant whose data stays in your building by default">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="On-premises AI assistant: what is it? – SovereignMind">
   <meta name="twitter:description" content="What an on-premises AI assistant is, when it is worthwhile and what the GDPR and shadow IT have to do with it. Factual, without legal advice.">
@@ -68,11 +68,11 @@
 
   <main id="main" class="wrap">
     <h1 class="page-title">What is an on-premises AI assistant, and when is it worthwhile?</h1>
-    <p><strong>An on-premises AI assistant is an AI chat whose language model and document search run on the organization’s own hardware instead of at a cloud provider.</strong> Questions and documents stay on your own network. It is worthwhile mainly when sensitive documents should not go to third parties and many people use the same installation. As of: October 2026.</p>
+    <p><strong>An on-premises AI assistant is an AI chat whose language model and document search run on hardware owned by the organization instead of at a cloud provider.</strong> By default, questions and documents stay on the organization's own network. It is worthwhile above all when sensitive documents must not go to third parties and many people use the same installation. As of: October 2026.</p>
     <div class="note warn"><strong>Important:</strong> SovereignMind is currently provided only as a demo for evaluation (no production use, license offer open). This page explains the concept in general terms and is not legal advice.</div>
 
     <h2>What does “on-premises” mean for AI?</h2>
-    <p>“On-premises” means the software runs in your own environment, on a server or workstation the organization operates itself. With a cloud assistant the same thing runs at the provider. With SovereignMind the language model (llama.cpp), document search (Qdrant) and database (PostgreSQL) run locally; there is no connection to cloud AI services.</p>
+    <p>“On-premises” means the software runs in your own environment, on a server or workstation the organization operates itself. With a cloud assistant the same thing runs at the provider. With SovereignMind the language model (llama.cpp), document search (Qdrant) and database (PostgreSQL) run locally; by default there is no connection to cloud AI services. The operator can deliberately place the AI on their own server or, explicitly approved, with a cloud provider (see <a href="#ki-wahl">Your AI, your choice</a>).</p>
 
     <h2>How does it answer questions about your own documents?</h2>
     <p>The method is called retrieval-augmented generation (RAG): documents are split up and made searchable. When a question comes in, the system finds the matching passages and has the language model formulate an answer from them. SovereignMind links the answer to the original document so it can be verified.</p>
@@ -88,6 +88,27 @@
 
     <h2>What is shadow IT, and why does it matter here?</h2>
     <p>Shadow IT means services that employees use without IT approval, such as private accounts with cloud chatbots. Where no approved alternative exists, the temptation to paste documents there is great. A solution provided internally can reduce the risk but does not prevent private use on its own. That also takes rules and training.</p>
+
+    <h2 id="ki-wahl">Your AI, your choice: local, own server or cloud</h2>
+    <p>By default, everything stays on your server. You decide whether the AI runs on your own server in the building or, deliberately and traceably, at a cloud provider.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ways to run the AI, scroll horizontally">
+      <table>
+        <caption>Three ways to run the AI (as of December 2026)</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Local (default)</th><th scope="col">Own AI server in the building</th><th scope="col">Cloud provider (optional)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where does the AI run?</th><td>On the machine running the application</td><td>On a second machine in your own network</td><td>At the chosen provider (OpenAI, Azure OpenAI, Mistral, Anthropic, Google Gemini)</td></tr>
+          <tr><th scope="row">What leaves your network?</th><td>Nothing during operation</td><td>Nothing to the internet; traffic stays in your own network, with an access token and recommended encryption (TLS)</td><td>Questions, history, retrieved source excerpts and tool results go to the provider; the documents as a whole and the embeddings do not</td></tr>
+          <tr><th scope="row">How does it become active?</th><td>Default</td><td>Set up by IT</td><td>Locked by default; only an admin can approve it, with confirmation and an entry in the security log; kill switch without restart</td></tr>
+          <tr><th scope="row">Model quality</th><td>Limited by the hardware</td><td>Larger hardware possible</td><td>Strongest available models</td></tr>
+          <tr><th scope="row">Costs</th><td>Hardware and operation</td><td>Hardware and operation</td><td>By usage at the provider, monthly limit configurable</td></tr>
+          <tr><th scope="row">Legal clarification</th><td>–</td><td>–</td><td>The operator clarifies data processing agreements, third-country transfer and suitability of the data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Documents can be blocked with “Never send to external AI”; their excerpts then never go to a provider. <strong>Status:</strong> The cloud provider connection is built but not yet released for use; acceptance with the providers and the legal review of the notices are pending. This is not legal advice.</p>
+
+    <h2>Answer levels: how far may the assistant go?</h2>
+    <p>In the chat, users pick the answer level; the admin sets the highest allowed one. <strong>Off</strong> answers only with what the sources say. <strong>Interpretation</strong> may summarize, classify and draw conclusions from the sources; its own interpretations are marked. <strong>Free</strong> has no restriction on content and can answer without a source; such statements are marked “Without source:”. “Free” is locked by default and is never the default setting. Answers at the Interpretation and Free levels can be wrong and do not replace checking the original.</p>
 
     <h2>When is a local assistant worthwhile, and when is cloud better?</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Decision aid, scrolls horizontally">
@@ -131,8 +152,8 @@
           </div>
         </div>
         <dl class="rows">
-          <div><dt>Local AI</dt><dd>The language model and embeddings run on your hardware (llama.cpp). The chat model is chosen automatically by available VRAM (NVIDIA, AMD, Intel, otherwise CPU).</dd></div>
-          <div><dt>Users and roles</dt><dd>Admin and member, custom branding per company.</dd></div>
+          <div><dt>Local AI</dt><dd>The language model and embeddings run on your hardware by default (llama.cpp), optionally on your own AI server in the building; after explicit approval, the chat can also run at a cloud provider. The chat model is chosen automatically by available VRAM (NVIDIA, AMD, Intel, otherwise CPU).</dd></div>
+          <div><dt>Users and roles</dt><dd>User roles with adjustable permissions, custom branding per company.</dd></div>
           <div><dt>Assistants and prompt library</dt><dd>Assistants with a role, personality, avatar and their own voice, plus reusable templates for the whole team.</dd></div>
           <div><dt>Connecting internal systems</dt><dd>HTTP interfaces (DMS, ERP, specialist databases) can be connected as tools that the model calls itself when needed. Ready-made templates for HubSpot, Microsoft 365, Jira and more.</dd></div>
           <div><dt>Answer cache</dt><dd>Repeated questions are answered faster: search results and, optionally, finished answers are cached. Permissions and the state of knowledge still apply; the operator can clear the cache or reset it to default.</dd></div>

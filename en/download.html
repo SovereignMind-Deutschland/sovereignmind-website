@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SovereignMind: the AI assistant that never lets your data leave">
+  <meta property="og:image:alt" content="SovereignMind: The AI assistant whose data stays in your building by default">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Download – SovereignMind">
   <meta name="twitter:description" content="Install SovereignMind: one command for Windows and Linux, macOS via archive, without Docker.">
@@ -285,13 +285,13 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
 
     <!-- macOS -->
     <div class="panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" hidden>
-      <h2 id="macos-variante">Minimal: download, verify, install</h2>
-      <p>For Macs with Apple Silicon (M1 or newer). There is no one-liner: the archive is not signed or notarized (no Apple Developer account). Downloaded with <code>curl</code> in the terminal it carries no quarantine flag, so Gatekeeper does not prompt. Open a terminal and run in order:</p>
+      <h2 id="macos-variante">Minimal: download, verify, install the archive</h2>
+      <p>For Macs with Apple Silicon (M1 or newer). There is no one-liner: the archive is not signed or notarized (no Apple Developer account). If it is downloaded with <code>curl</code> in the terminal, it carries no quarantine flag and Gatekeeper does not ask. Open a terminal and run in order:</p>
       <div class="cmd"><pre><code data-cmd="macos"></code></pre><button type="button" data-copy="macos">Copy</button></div>
-      <p><code>install.sh</code> asks for the administrator password (<code>sudo</code>) at the start, shows the <a href="#eula">end-user license agreement</a> for confirmation, sets the services up as <code>launchd</code> services and installs the <code>sovereignmind</code> command. The AI models are downloaded during installation (<code>huggingface.co</code> must be reachable). Without a network the installation stays valid; load the models later with <code>sudo sovereignmind models load</code>.</p>
+      <p>The script <code>install.sh</code> first asks for the administrator password (<code>sudo</code>), shows the <a href="#eula">end-user license agreement</a> for confirmation, sets up the services as <code>launchd</code> services and installs the <code>sovereignmind</code> command. The AI models are downloaded during installation (<code>huggingface.co</code> must be reachable). Without a network the installation stays valid; the models can be added later with <code>sudo sovereignmind models load</code>.</p>
       <details>
         <summary>Uninstall</summary>
-        <p>In the unpacked folder: <code>sudo bash uninstall.sh</code> removes services and programs, your data stays. <code>--purge</code> also deletes data, configuration and the service user.</p>
+        <p>In the extracted folder: <code>sudo bash uninstall.sh</code> removes services and programs, your data stays. <code>--purge</code> also deletes data, configuration and the service user.</p>
         <div class="cmd"><pre><code data-cmd="macos-lesen"></code></pre><button type="button" data-copy="macos-lesen">Copy</button></div>
       </details>
 
@@ -300,12 +300,12 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
         <li>Apple Silicon (arm64), macOS 14 or newer. Intel Macs are not supported.</li>
         <li>Administrator rights (<code>sudo</code>)</li>
         <li>Space: about 6&nbsp;GB free, plus about 11&nbsp;GB for the models</li>
-        <li>Recommended: 16&nbsp;GB memory (unified memory). With 8&nbsp;GB it runs, but answers can be slow; the installer points this out.</li>
+        <li>Recommended: 16&nbsp;GB of memory (unified memory). It runs with 8&nbsp;GB, but answers can be slow; the installer points this out.</li>
       </ul>
-      <p class="muted">The macOS version is new and not fully signed off yet: web interface with login, uploading documents and asking questions have not been tested end to end on a Mac. The hardware agent (tray app) exists on Windows only.</p>
+      <p class="muted">The macOS version is new and not yet fully accepted: web interface with sign-in, uploading documents and asking questions have not been fully tested on the Mac. The hardware agent (tray app) exists only on Windows.</p>
 
-      <h2 id="macos-kommando">Command-line operation</h2>
-      <p>As on Linux, the package installs the <code>sovereignmind</code> command (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Commands that need privileges call <code>sudo</code> themselves; the command table is on the Linux tab.</p>
+      <h2 id="macos-kommando">Using the command line</h2>
+      <p>As on Linux, the package installs the <code>sovereignmind</code> command (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Commands that need privileges call <code>sudo</code> themselves; the command table is in the Linux tab.</p>
     </div>
 
     <h2 id="demo">Demo (no license, 24 hours)</h2>
@@ -313,7 +313,7 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
     <ul class="req">
       <li><strong>24 hours:</strong> Service uptime counts; after 24 hours at the latest it is over. After that all data is deleted, including what you created in the demo. Setting the clock back does not extend the period. A new demo can be started afterwards.</li>
       <li><strong>Only at the configured addresses:</strong> The software enforces that the demo is reachable only on the machine itself (<code>http://localhost:5043</code>) or under the name you set up during installation for HTTPS (<a href="#https">see below</a>) or network access. At any other address it rejects the demo.</li>
-      <li><strong>Credentials:</strong> admin with password <code>sovereignmind</code>, user <code>test@sovereignmind.de</code> with password <code>sovereignmind</code>. Both are also shown on the sign-in page.</li>
+      <li><strong>Credentials:</strong> admin <code>admin@demo.local</code> with password <code>sovereignmind</code>, user <code>test@sovereignmind.de</code> with password <code>sovereignmind</code>. Both are also shown on the sign-in page.</li>
       <li><strong>Limited:</strong> one seat (no further users), passwords and license cannot be changed, connectors locked, at most 50 documents and 200&nbsp;MB, no backups.</li>
       <li><strong>Unlock with a key:</strong> If the provider has expressly issued you a license key, it unlocks the demo installation. You choose whether the demo data is kept or deleted. A second installation or an uninstall is not needed.</li>
       <li>Same size and same requirements as above (the models are downloaded).</li>
@@ -321,7 +321,7 @@ Logs:                    sovereignmind logs   (oder journalctl -u 'sovereignmind
     <p>Installation and download as above under Windows, Linux or macOS. You confirm the <a href="#eula">end-user license agreement</a> twice: in the installer and in the app, when starting the demo or during setup.</p>
 
     <h2 id="eula">End-user license agreement</h2>
-    <p>The end-user license agreement (EULA) must be confirmed during installation. The Windows script <code>install.ps1</code> shows it before installing and asks in the terminal (or in advance with <code>-AcceptEula</code>); the macOS script <code>install.sh</code> asks in the terminal (or in advance with <code>--accept-eula</code>); the Linux bundle asks in a configuration dialog (or in advance with <code>--accept-eula</code>). Without agreement, nothing is installed. The EULA is currently only a <strong>draft</strong> and has not yet been legally reviewed; the same notice is at the top of this page and in the app.</p>
+    <p>The end-user license agreement (EULA) must be accepted during installation. The Windows script <code>install.ps1</code> shows it before installing and asks in the terminal (or in advance with <code>-AcceptEula</code>), the macOS script <code>install.sh</code> asks in the terminal (or in advance with <code>--accept-eula</code>), the Linux bundle asks in a configuration dialog (or in advance with <code>--accept-eula</code>). Without acceptance nothing is installed. The EULA is currently only a <strong>draft</strong> and has not been legally reviewed; the same notice appears at the top of this page and in the app.</p>
 
     <h2>After installation</h2>
     <ol class="steps">

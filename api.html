@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SovereignMind: Der KI-Assistent, der Ihre Daten nie verlässt">
+  <meta property="og:image:alt" content="SovereignMind: Der KI-Assistent, bei dem Ihre Daten standardmäßig im Haus bleiben">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="API – SovereignMind">
   <meta name="twitter:description" content="Dokumentation der SovereignMind-Schnittstelle: Bereiche und Endpunkte zum Nachlesen, ohne Installation.">
@@ -99,7 +99,7 @@
           <ol class="api-steps">
             <li><strong>Zustand prüfen:</strong> <code>GET /health</code> und <a href="#get-api-system-status">GET /api/system-status</a> (<code>mode</code>, <code>modelsMissing</code>). Fehlen Modelle, zuerst laden; Fragen sind sonst nicht möglich.</li>
             <li><strong>Registrieren (einmal):</strong> <a href="#post-api-tenant-register">POST /api/tenant/register</a> mit Lizenzdaten und Admin-Passwort.</li>
-            <li><strong>Als Admin anmelden</strong> (<a href="#post-api-auth-admin-login">POST /api/auth/admin-login</a>) und ein Mitglied für das Fachsystem anlegen (<a href="#post-api-admin-users">POST /api/admin/users</a>). Eine Kategorie für Dokumente legt der Admin einmal an.</li>
+            <li><strong>Als Admin anmelden</strong> (<a href="#post-api-auth-login">POST /api/auth/login</a> mit E-Mail und Passwort) und ein Mitglied für das Fachsystem anlegen (<a href="#post-api-admin-users">POST /api/admin/users</a>). Eine Kategorie für Dokumente legt der Admin einmal an.</li>
             <li><strong>Als Mitglied anmelden:</strong> <a href="#post-api-auth-login">POST /api/auth/login</a> liefert das Zugriffstoken (<code>accessToken</code>).</li>
             <li><strong>Dokument hochladen</strong> (<a href="#post-api-v1-documents">POST /api/v1/documents</a>) und warten, bis der Status <code>Ready</code> ist (<a href="#get-api-v1-documents">GET /api/v1/documents</a>). Neue Dokumente sind zunächst privat; der Admin kann sie für alle freigeben.</li>
             <li><strong>Frage stellen:</strong> <a href="#post-api-v1-chat">POST /api/v1/chat</a> antwortet als Strom von <code>data: {…}</code>-Zeilen. Das letzte Ereignis (<code>"type":"done"</code>) trägt die Quellen (<code>citations</code>).</li>

@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SovereignMind: Der KI-Assistent, der Ihre Daten nie verlässt">
+  <meta property="og:image:alt" content="SovereignMind: Der KI-Assistent, bei dem Ihre Daten standardmäßig im Haus bleiben">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="On-Premise-KI-Assistent: Was ist das? – SovereignMind">
   <meta name="twitter:description" content="Was ein On-Premise-KI-Assistent ist, wann er sich lohnt und was DSGVO und Schatten-IT damit zu tun haben. Sachlich, ohne Rechtsberatung.">
@@ -68,11 +68,11 @@
 
   <main id="main" class="wrap">
     <h1 class="page-title">Was ist ein On-Premise-KI-Assistent und wann lohnt er sich?</h1>
-    <p><strong>Ein On-Premise-KI-Assistent ist ein KI-Chat, dessen Sprachmodell und Dokumentensuche auf Hardware der eigenen Organisation laufen statt bei einem Cloud-Anbieter.</strong> Fragen und Dokumente bleiben im eigenen Netz. Er lohnt sich vor allem, wenn sensible Dokumente nicht an Dritte gehen sollen und viele Personen dieselbe Installation nutzen. Stand: Oktober 2026.</p>
+    <p><strong>Ein On-Premise-KI-Assistent ist ein KI-Chat, dessen Sprachmodell und Dokumentensuche auf Hardware der eigenen Organisation laufen statt bei einem Cloud-Anbieter.</strong> Im Standard bleiben Fragen und Dokumente im eigenen Netz. Er lohnt sich vor allem, wenn sensible Dokumente nicht an Dritte gehen sollen und viele Personen dieselbe Installation nutzen. Stand: Oktober 2026.</p>
     <div class="note warn"><strong>Wichtig:</strong> SovereignMind wird derzeit nur als Demo zur Erprobung bereitgestellt (kein Produktivbetrieb, Lizenzangebot offen). Diese Seite erklärt das Konzept allgemein und ist keine Rechtsberatung.</div>
 
     <h2>Was bedeutet „On-Premise“ bei KI?</h2>
-    <p>„On-Premise“ heißt: Die Software läuft in der eigenen Umgebung, auf einem Server oder einer Workstation, die die Organisation selbst betreibt. Bei einem Cloud-Assistenten läuft dasselbe beim Anbieter. Bei SovereignMind laufen Sprachmodell (llama.cpp), Dokumentensuche (Qdrant) und Datenbank (PostgreSQL) lokal; es gibt keine Anbindung an Cloud-KI-Dienste.</p>
+    <p>„On-Premise“ heißt: Die Software läuft in der eigenen Umgebung, auf einem Server oder einer Workstation, die die Organisation selbst betreibt. Bei einem Cloud-Assistenten läuft dasselbe beim Anbieter. Bei SovereignMind laufen Sprachmodell (llama.cpp), Dokumentensuche (Qdrant) und Datenbank (PostgreSQL) lokal; im Standard gibt es keine Anbindung an Cloud-KI-Dienste. Der Betreiber kann die KI bewusst auf einen eigenen Server oder, ausdrücklich freigegeben, zu einem Cloud-Anbieter legen (siehe <a href="#ki-wahl">Ihre KI, Ihre Wahl</a>).</p>
 
     <h2>Wie beantwortet er Fragen zu eigenen Dokumenten?</h2>
     <p>Das Verfahren heißt Retrieval-Augmented Generation (RAG): Dokumente werden zerlegt und durchsuchbar gemacht. Bei einer Frage sucht das System die passenden Stellen und lässt das Sprachmodell daraus eine Antwort formulieren. SovereignMind verlinkt die Antwort mit dem Originaldokument, damit man sie nachprüfen kann.</p>
@@ -88,6 +88,27 @@
 
     <h2>Was ist Schatten-IT, und warum spielt sie hier eine Rolle?</h2>
     <p>Schatten-IT sind Dienste, die Mitarbeitende ohne Freigabe der IT nutzen, etwa private Konten bei Cloud-Chatbots. Wo es keine freigegebene Alternative gibt, ist die Versuchung groß, Dokumente dort einzufügen. Eine intern bereitgestellte Lösung kann das Risiko verringern, verhindert die private Nutzung aber nicht von allein. Dazu braucht es zusätzlich Regeln und Schulung.</p>
+
+    <h2 id="ki-wahl">Ihre KI, Ihre Wahl: lokal, eigener Server oder Cloud</h2>
+    <p>Standardmäßig bleibt alles auf Ihrem Server. Sie entscheiden, ob die KI auf einem eigenen Server im Haus oder, bewusst und nachvollziehbar, bei einem Cloud-Anbieter läuft. Die Dokumente werden in jedem Fall lokal eingelesen und durchsucht (Embeddings laufen nie extern).</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Betriebsarten der KI, horizontal scrollbar">
+      <table>
+        <caption>Drei Wege für die KI (Stand Dezember 2026)</caption>
+        <thead><tr><th scope="col">Merkmal</th><th scope="col">Lokal (Standard)</th><th scope="col">Eigener KI-Server im Haus</th><th scope="col">Cloud-Anbieter (optional)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wo läuft die KI?</th><td>Auf dem Rechner der Anwendung</td><td>Auf einem zweiten Rechner im eigenen Netz</td><td>Beim gewählten Anbieter (OpenAI, Azure OpenAI, Mistral, Anthropic, Google Gemini)</td></tr>
+          <tr><th scope="row">Was verlässt Ihr Netz?</th><td>Im Betrieb nichts</td><td>Nichts ins Internet; Verkehr im eigenen Netz, mit Zugriffstoken und empfohlener Verschlüsselung (TLS)</td><td>Fragen, Verlauf, gefundene Quellenauszüge und Werkzeugergebnisse gehen an den Anbieter; die Dokumente als Ganzes und die Embeddings nicht</td></tr>
+          <tr><th scope="row">Wie wird es aktiv?</th><td>Standard</td><td>Einrichtung durch die IT</td><td>Ab Werk gesperrt; nur ein Admin kann es freigeben, mit Bestätigung und Eintrag im Sicherheitsprotokoll; Notausschalter ohne Neustart</td></tr>
+          <tr><th scope="row">Modellqualität</th><td>Von der Hardware begrenzt</td><td>Größere Hardware möglich</td><td>Stärkste verfügbare Modelle</td></tr>
+          <tr><th scope="row">Kosten</th><td>Hardware und Betrieb</td><td>Hardware und Betrieb</td><td>Nach Verbrauch beim Anbieter, Monatslimit einstellbar</td></tr>
+          <tr><th scope="row">Rechtliche Klärung</th><td>–</td><td>–</td><td>Auftragsverarbeitung, Drittland und Eignung der Daten klärt der Betreiber</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dokumente lassen sich mit „Nie an externe KI senden“ sperren; ihre Auszüge gehen dann nie an einen Anbieter. <strong>Stand:</strong> Die Anbindung an Cloud-Anbieter ist gebaut, aber noch nicht zum Einsatz freigegeben; die Abnahme mit den Anbietern und die rechtliche Prüfung der Hinweistexte stehen aus. Dies ist keine Rechtsberatung.</p>
+
+    <h2>Antwortstufen: Wie weit darf der Assistent gehen?</h2>
+    <p>Im Chat wählen Nutzer die Antwortstufe, der Admin legt die höchste erlaubte fest. <strong>Aus</strong> antwortet nur mit dem Inhalt der Quellen. <strong>Interpretation</strong> darf die Quellen zusammenfassen, einordnen und daraus folgern; eigene Deutungen sind gekennzeichnet. <strong>Frei</strong> hat keine inhaltliche Einschränkung und kann ohne Quelle antworten; solche Aussagen sind mit „Ohne Quelle:“ gekennzeichnet. „Frei“ ist ab Werk gesperrt und nie Vorgabe. Die Antworten der Stufen Interpretation und Frei können falsch sein und ersetzen nicht die Prüfung am Original.</p>
 
     <h2>Wann lohnt sich ein lokaler Assistent, wann eher Cloud?</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Entscheidungshilfe, horizontal scrollbar">
@@ -131,8 +152,8 @@
           </div>
         </div>
         <dl class="rows">
-          <div><dt>Lokale KI</dt><dd>Sprachmodell und Embeddings laufen auf Ihrer Hardware (llama.cpp). Das Chat-Modell wird automatisch nach verfügbarem VRAM gewählt (NVIDIA, AMD, Intel, sonst CPU).</dd></div>
-          <div><dt>Nutzer und Rollen</dt><dd>Admin und Member, eigenes Branding pro Unternehmen.</dd></div>
+          <div><dt>Lokale KI</dt><dd>Sprachmodell und Embeddings laufen im Standard auf Ihrer Hardware (llama.cpp), auf Wunsch auf einem eigenen KI-Server im Haus; der Chat kann nach ausdrücklicher Freigabe auch bei einem Cloud-Anbieter laufen. Das Chat-Modell wird automatisch nach verfügbarem VRAM gewählt (NVIDIA, AMD, Intel, sonst CPU).</dd></div>
+          <div><dt>Nutzer und Rollen</dt><dd>Benutzerrollen mit einstellbaren Rechten, eigenes Branding pro Unternehmen.</dd></div>
           <div><dt>Assistenten und Prompt-Bibliothek</dt><dd>Assistenten mit Rolle, Persönlichkeit, Avatar und eigener Stimme sowie wiederverwendbare Vorlagen für das ganze Team.</dd></div>
           <div><dt>Anbindung interner Systeme</dt><dd>HTTP-Schnittstellen (DMS, ERP, Fachdatenbanken) lassen sich als Werkzeuge einbinden, die das Modell bei Bedarf selbst aufruft. Fertige Vorlagen für HubSpot, Microsoft 365, Jira und mehr.</dd></div>
           <div><dt>Antwort-Cache</dt><dd>Wiederholte Fragen werden schneller beantwortet: Suchergebnisse und, optional, fertige Antworten werden zwischengespeichert. Berechtigungen und der Wissensstand gelten dabei weiter; der Betreiber kann den Cache leeren oder auf Standard zurücksetzen.</dd></div>

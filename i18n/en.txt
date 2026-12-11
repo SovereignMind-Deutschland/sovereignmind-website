@@ -16,8 +16,8 @@
 > <span>© SovereignMind</span> <span><a href="index.html#funktionen">Funktionen</a><a href="on-premise-ki.html#architektur">Architektur</a><a href="index.html#kontakt">Kontakt</a><a href="on-premise-ki.html">On-Premise-KI</a><a href="praesentation/index.html" target="_blank" rel="noopener">Präsentation</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
 < <span>© SovereignMind</span> <span><a href="index.html#funktionen">Features</a><a href="on-premise-ki.html#architektur">Architecture</a><a href="index.html#kontakt">Contact</a><a href="on-premise-ki.html">On-premises AI</a><a href="praesentation/index.html" target="_blank" rel="noopener">Presentation (German)</a><a href="impressum.html">Legal notice (German)</a><a href="datenschutz.html">Privacy (German)</a></span>
 
-> <strong>Als Admin anmelden</strong> (<a href="#post-api-auth-admin-login">POST /api/auth/admin-login</a>) und ein Mitglied für das Fachsystem anlegen (<a href="#post-api-admin-users">POST /api/admin/users</a>). Eine Kategorie für Dokumente legt der Admin einmal an.
-< <strong>Sign in as admin</strong> (<a href="#post-api-auth-admin-login">POST /api/auth/admin-login</a>) and create a member for the line-of-business system (<a href="#post-api-admin-users">POST /api/admin/users</a>). The admin creates a document category once.
+> <strong>Als Admin anmelden</strong> (<a href="#post-api-auth-login">POST /api/auth/login</a> mit E-Mail und Passwort) und ein Mitglied für das Fachsystem anlegen (<a href="#post-api-admin-users">POST /api/admin/users</a>). Eine Kategorie für Dokumente legt der Admin einmal an.
+< <strong>Sign in as admin</strong> (<a href="#post-api-auth-login">POST /api/auth/login</a> with email and password) and create a member for the line-of-business system (<a href="#post-api-admin-users">POST /api/admin/users</a>). The admin creates a document category once.
 
 > <strong>Als Mitglied anmelden:</strong> <a href="#post-api-auth-login">POST /api/auth/login</a> liefert das Zugriffstoken (<code>accessToken</code>).
 < <strong>Sign in as a member:</strong> <a href="#post-api-auth-login">POST /api/auth/login</a> returns the access token (<code>accessToken</code>).
@@ -196,8 +196,8 @@
 > <strong>Windows-Warnung (SmartScreen):</strong> Das Installationspaket und <code>install.ps1</code> sind nicht mit einem Zertifikat signiert. Windows kann deshalb „Der Computer wurde durch Windows geschützt“ anzeigen. Prüfen Sie die Prüfsumme der Datei; stimmt sie, wählen Sie „Weitere Informationen“ und dann „Trotzdem ausführen“. Das Setup bleibt eine Verwaltungsaufgabe und braucht ohnehin Administratorrechte.
 < <strong>Windows warning (SmartScreen):</strong> The installation package and <code>install.ps1</code> are not signed with a certificate. Windows may therefore show “Windows protected your PC”. Check the file’s checksum; if it matches, choose “More info” and then “Run anyway”. Setup remains an administration task and needs administrator rights anyway.
 
-> <strong>Zugangsdaten:</strong> Admin mit Passwort <code>sovereignmind</code>, Nutzer <code>test@sovereignmind.de</code> mit Passwort <code>sovereignmind</code>. Beide stehen auch auf der Anmeldeseite.
-< <strong>Credentials:</strong> admin with password <code>sovereignmind</code>, user <code>test@sovereignmind.de</code> with password <code>sovereignmind</code>. Both are also shown on the sign-in page.
+> <strong>Zugangsdaten:</strong> Admin <code>admin@demo.local</code> mit Passwort <code>sovereignmind</code>, Nutzer <code>test@sovereignmind.de</code> mit Passwort <code>sovereignmind</code>. Beide stehen auch auf der Anmeldeseite.
+< <strong>Credentials:</strong> admin <code>admin@demo.local</code> with password <code>sovereignmind</code>, user <code>test@sovereignmind.de</code> with password <code>sovereignmind</code>. Both are also shown on the sign-in page.
 
 > API für Fachsysteme
 < API for line-of-business systems
@@ -613,8 +613,8 @@
 > <source src="assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Ihr Browser kann das Video nicht abspielen. <a href="assets/video/sovereignmind-demo.mp4">Video herunterladen (MP4, 41 MB)</a>.
 < <source src="assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video. <a href="assets/video/sovereignmind-demo.mp4">Download the video (MP4, 41 MB)</a>.
 
-> Admin und Member, eigenes Branding.
-< Admin and member, custom branding.
+> Benutzerrollen mit einstellbaren Rechten (Antwortstufe, Werkzeuge, Upload, Sprache), eigenes Branding.
+< User roles with adjustable permissions (answer level, tools, upload, speech), custom branding.
 
 > Admin: Nutzung
 < Admin: usage
@@ -802,8 +802,8 @@
 > <strong>Wichtig:</strong> SovereignMind wird derzeit nur als Demo zur Erprobung bereitgestellt (kein Produktivbetrieb, Lizenzangebot offen). Diese Seite erklärt das Konzept allgemein und ist keine Rechtsberatung.
 < <strong>Important:</strong> SovereignMind is currently provided only as a demo for evaluation (no production use, license offer open). This page explains the concept in general terms and is not legal advice.
 
-> Admin und Member, eigenes Branding pro Unternehmen.
-< Admin and member, custom branding per company.
+> Benutzerrollen mit einstellbaren Rechten, eigenes Branding pro Unternehmen.
+< User roles with adjustable permissions, custom branding per company.
 
 > Admin-Bereich
 < Admin area
@@ -1192,8 +1192,8 @@
 > Abrechnung
 < Billing
 
-> Admin und Member, Kategorien
-< Admin and member, categories
+> Benutzerrollen mit Rechten, Kategorien
+< User roles with permissions, categories
 
 > An Hardware gebunden
 < Tied to hardware
@@ -1477,8 +1477,8 @@
 > Alternativ als Setup-Datei: <a href="download.html">Download-Seite</a>.
 < Alternatively as a setup file: <a href="download.html">download page</a>.
 
-> Beim ersten Aufruf wählen Sie „Demo starten“. Als Admin laden Sie im Tab „Lokale Modelle“ die KI-Modelle, falls der Installer das nicht schon getan hat.
-< On first launch, choose “Start demo”. As admin, load the AI models in the “Local models” tab if the installer has not already done so.
+> Beim ersten Aufruf wählen Sie „Demo starten“. Nach der Einrichtung melden sich alle Konten, auch der Admin, mit E-Mail und Passwort an. Als Admin laden Sie im Tab „Lokale Modelle“ die KI-Modelle, falls der Installer das nicht schon getan hat.
+< On first launch, choose “Start demo”. After setup, all accounts, including the admin, sign in with email and password. As admin, load the AI models in the “Local models” tab if the installer has not already done so.
 
 > Die Demo läuft 24 Stunden ohne Lizenzschlüssel, nur auf Ihrem Rechner (<code>http://localhost:5043</code>). Zugangsdaten und Grenzen: <a href="download.html#demo">Demo</a>.
 < The demo runs for 24 hours without a license key, on your own machine only (<code>http://localhost:5043</code>). Credentials and limits: <a href="download.html#demo">demo</a>.
@@ -1536,3 +1536,202 @@
 
 > Admin-Bereich: Assistenten mit Rolle und Status
 < Admin area: assistants with role and status
+
+> SovereignMind: Der KI-Assistent, bei dem Ihre Daten standardmäßig im Haus bleiben
+< SovereignMind: The AI assistant whose data stays in your building by default
+
+> <a href="on-premise-ki.html#ki-wahl">Die drei Wege im Vergleich</a>
+< <a href="on-premise-ki.html#ki-wahl">The three options compared</a>
+
+> Ab Werk gesperrt. Freigabe nur durch einen Admin, mit Protokoll und Notausschalter. Noch nicht zum Einsatz freigegeben.
+< Locked by default. Only an admin can approve it, with a log entry and an emergency off switch. Not yet released for use.
+
+> Antwortstufen
+< Answer levels
+
+> Anwendung und KI auf getrennten Rechnern, abgesichert mit Zugriffstoken und TLS.
+< Application and AI on separate machines, secured with an access token and TLS.
+
+> Auf diesem Rechner
+< On this machine
+
+> Aus, Interpretation oder Frei: Sie legen fest, wie weit der Assistent über die Quellen hinausgehen darf.
+< Off, Interpretation or Free: you decide how far the assistant may go beyond the sources.
+
+> Cloud-Anbieter (optional)
+< Cloud provider (optional)
+
+> Der KI-Assistent, bei dem Ihre Daten <em>standardmäßig im Haus bleiben</em>.
+< The AI assistant whose data <em>stays in your building by default</em>.
+
+> Der Standard. Es geht nichts ins Internet.
+< The default. Nothing goes to the internet.
+
+> Eigener KI-Server im Haus
+< Own AI server in the building
+
+> Fragen Sie Ihre eigenen Dokumente. Die Antwort kommt mit Quellenbeleg, die KI läuft im Standard auf Ihrer Hardware. Ob sie anderswo laufen darf, entscheiden Sie.
+< Ask your own documents. The answer comes with a source reference, and by default the AI runs on your hardware. Where else it may run is your decision.
+
+> Ihre Daten bleiben im Standard im Haus.
+< Your data stays in the building by default.
+
+> Ihre KI, Ihre Wahl
+< Your AI, your choice
+
+> Im Standard keine Cloud-KI-Anbindung
+< No cloud AI connection by default
+
+> Keine Anbindung an Cloud-KI, solange Sie sie nicht ausdrücklich freigeben.
+< No connection to cloud AI unless you explicitly approve it.
+
+> Langfassung: Rundgang in elf Minuten, Beispieldaten, mit deutschen Untertiteln.
+< Long version: a tour in eleven minutes, sample data, with German subtitles.
+
+> Modelle laufen im Standard lokal
+< Models run locally by default
+
+> Standardmäßig bleibt alles auf Ihrem Server. Sie entscheiden, ob die KI auf einem eigenen Server im Haus oder, bewusst und nachvollziehbar, bei einem Cloud-Anbieter läuft.
+< By default, everything stays on your server. You decide whether the AI runs on your own server in the building or, deliberately and traceably, at a cloud provider.
+
+> <strong>Ein On-Premise-KI-Assistent ist ein KI-Chat, dessen Sprachmodell und Dokumentensuche auf Hardware der eigenen Organisation laufen statt bei einem Cloud-Anbieter.</strong> Im Standard bleiben Fragen und Dokumente im eigenen Netz. Er lohnt sich vor allem, wenn sensible Dokumente nicht an Dritte gehen sollen und viele Personen dieselbe Installation nutzen. Stand: Oktober 2026.
+< <strong>An on-premises AI assistant is an AI chat whose language model and document search run on hardware owned by the organization instead of at a cloud provider.</strong> By default, questions and documents stay on the organization's own network. It is worthwhile above all when sensitive documents must not go to third parties and many people use the same installation. As of: October 2026.
+
+> Ab Werk gesperrt; nur ein Admin kann es freigeben, mit Bestätigung und Eintrag im Sicherheitsprotokoll; Notausschalter ohne Neustart
+< Locked by default; only an admin can approve it, with confirmation and an entry in the security log; kill switch without restart
+
+> Antwortstufen: Wie weit darf der Assistent gehen?
+< Answer levels: how far may the assistant go?
+
+> Auf dem Rechner der Anwendung
+< On the machine running the application
+
+> Auf einem zweiten Rechner im eigenen Netz
+< On a second machine in your own network
+
+> Auftragsverarbeitung, Drittland und Eignung der Daten klärt der Betreiber
+< The operator clarifies data processing agreements, third-country transfer and suitability of the data
+
+> Beim gewählten Anbieter (OpenAI, Azure OpenAI, Mistral, Anthropic, Google Gemini)
+< At the chosen provider (OpenAI, Azure OpenAI, Mistral, Anthropic, Google Gemini)
+
+> Betriebsarten der KI, horizontal scrollbar
+< Ways to run the AI, scroll horizontally
+
+> Dokumente lassen sich mit „Nie an externe KI senden“ sperren; ihre Auszüge gehen dann nie an einen Anbieter. <strong>Stand:</strong> Die Anbindung an Cloud-Anbieter ist gebaut, aber noch nicht zum Einsatz freigegeben; die Abnahme mit den Anbietern und die rechtliche Prüfung der Hinweistexte stehen aus. Dies ist keine Rechtsberatung.
+< Documents can be blocked with “Never send to external AI”; their excerpts then never go to a provider. <strong>Status:</strong> The cloud provider connection is built but not yet released for use; acceptance with the providers and the legal review of the notices are pending. This is not legal advice.
+
+> Drei Wege für die KI (Stand Dezember 2026)
+< Three ways to run the AI (as of December 2026)
+
+> Einrichtung durch die IT
+< Set up by IT
+
+> Fragen, Verlauf, gefundene Quellenauszüge und Werkzeugergebnisse gehen an den Anbieter; die Dokumente als Ganzes und die Embeddings nicht
+< Questions, history, retrieved source excerpts and tool results go to the provider; the documents as a whole and the embeddings do not
+
+> Größere Hardware möglich
+< Larger hardware possible
+
+> Hardware und Betrieb
+< Hardware and operation
+
+> Ihre KI, Ihre Wahl: lokal, eigener Server oder Cloud
+< Your AI, your choice: local, own server or cloud
+
+> Im Betrieb nichts
+< Nothing during operation
+
+> Im Chat wählen Nutzer die Antwortstufe, der Admin legt die höchste erlaubte fest. <strong>Aus</strong> antwortet nur mit dem Inhalt der Quellen. <strong>Interpretation</strong> darf die Quellen zusammenfassen, einordnen und daraus folgern; eigene Deutungen sind gekennzeichnet. <strong>Frei</strong> hat keine inhaltliche Einschränkung und kann ohne Quelle antworten; solche Aussagen sind mit „Ohne Quelle:“ gekennzeichnet. „Frei“ ist ab Werk gesperrt und nie Vorgabe. Die Antworten der Stufen Interpretation und Frei können falsch sein und ersetzen nicht die Prüfung am Original.
+< In the chat, users pick the answer level; the admin sets the highest allowed one. <strong>Off</strong> answers only with what the sources say. <strong>Interpretation</strong> may summarize, classify and draw conclusions from the sources; its own interpretations are marked. <strong>Free</strong> has no restriction on content and can answer without a source; such statements are marked “Without source:”. “Free” is locked by default and is never the default setting. Answers at the Interpretation and Free levels can be wrong and do not replace checking the original.
+
+> Lokal (Standard)
+< Local (default)
+
+> Nach Verbrauch beim Anbieter, Monatslimit einstellbar
+< By usage at the provider, monthly limit configurable
+
+> Nichts ins Internet; Verkehr im eigenen Netz, mit Zugriffstoken und empfohlener Verschlüsselung (TLS)
+< Nothing to the internet; traffic stays in your own network, with an access token and recommended encryption (TLS)
+
+> Rechtliche Klärung
+< Legal clarification
+
+> Standard
+< Default
+
+> Standardmäßig bleibt alles auf Ihrem Server. Sie entscheiden, ob die KI auf einem eigenen Server im Haus oder, bewusst und nachvollziehbar, bei einem Cloud-Anbieter läuft. Die Dokumente werden in jedem Fall lokal eingelesen und durchsucht (Embeddings laufen nie extern).
+< By default, everything stays on your server. You decide whether the AI runs on your own server in the building or, deliberately and traceably, at a cloud provider.
+
+> Von der Hardware begrenzt
+< Limited by the hardware
+
+> Was verlässt Ihr Netz?
+< What leaves your network?
+
+> Wie wird es aktiv?
+< How does it become active?
+
+> Wo läuft die KI?
+< Where does the AI run?
+
+> Auf eigener Hardware; im Standard keine Anbindung an Cloud-KI-Dienste (optional und ausdrücklich freigegeben: Chat bei einem Cloud-Anbieter, Dokumente und Embeddings bleiben lokal)
+< On your own hardware; by default no connection to cloud AI services (optional and explicitly approved: chat at a cloud provider, documents and embeddings stay local)
+
+> Siehe auch <a href="on-premise-ki.html#ki-wahl">Ihre KI, Ihre Wahl</a>: lokal, eigener KI-Server im Haus oder Cloud-Anbieter als Wahl des Betreibers.
+< See also <a href="on-premise-ki.html#ki-wahl">Your AI, your choice</a>: local, own AI server in the building or cloud provider as the operator's choice.
+
+> „On-Premise“ heißt: Die Software läuft in der eigenen Umgebung, auf einem Server oder einer Workstation, die die Organisation selbst betreibt. Bei einem Cloud-Assistenten läuft dasselbe beim Anbieter. Bei SovereignMind laufen Sprachmodell (llama.cpp), Dokumentensuche (Qdrant) und Datenbank (PostgreSQL) lokal; im Standard gibt es keine Anbindung an Cloud-KI-Dienste. Der Betreiber kann die KI bewusst auf einen eigenen Server oder, ausdrücklich freigegeben, zu einem Cloud-Anbieter legen (siehe <a href="#ki-wahl">Ihre KI, Ihre Wahl</a>).
+< “On-premises” means the software runs in your own environment, on a server or workstation the organization operates itself. With a cloud assistant the same thing runs at the provider. With SovereignMind the language model (llama.cpp), document search (Qdrant) and database (PostgreSQL) run locally; by default there is no connection to cloud AI services. The operator can deliberately place the AI on their own server or, explicitly approved, with a cloud provider (see <a href="#ki-wahl">Your AI, your choice</a>).
+
+> Sprachmodell und Embeddings laufen im Standard auf Ihrer Hardware (llama.cpp), auf Wunsch auf einem eigenen KI-Server im Haus; der Chat kann nach ausdrücklicher Freigabe auch bei einem Cloud-Anbieter laufen. Das Chat-Modell wird automatisch nach verfügbarem VRAM gewählt (NVIDIA, AMD, Intel, sonst CPU).
+< The language model and embeddings run on your hardware by default (llama.cpp), optionally on your own AI server in the building; after explicit approval, the chat can also run at a cloud provider. The chat model is chosen automatically by available VRAM (NVIDIA, AMD, Intel, otherwise CPU).
+
+> Administrator-Rechte (<code>sudo</code>)
+< Administrator rights (<code>sudo</code>)
+
+> Alles läuft als Dienst im Hintergrund und startet mit dem Rechner. Status und Steuerung: Tray-App (Windows) bzw. <code>sovereignmind status</code> (Linux, macOS).
+< Everything runs as a background service and starts with the machine. Status and control: tray app (Windows) or <code>sovereignmind status</code> (Linux, macOS).
+
+> Apple Silicon (arm64), macOS 14 oder neuer. Intel-Macs werden nicht unterstützt.
+< Apple Silicon (arm64), macOS 14 or newer. Intel Macs are not supported.
+
+> Bei der Installation ist der Endnutzer-Lizenzvertrag (EULA) zu bestätigen. Das Windows-Skript <code>install.ps1</code> zeigt ihn vor der Installation und fragt im Terminal (oder vorab mit <code>-AcceptEula</code>), das macOS-Skript <code>install.sh</code> fragt im Terminal (oder vorab mit <code>--accept-eula</code>), das Linux-Bundle fragt per Konfigurationsdialog (oder vorab mit <code>--accept-eula</code>). Ohne Zustimmung wird nicht installiert. Die EULA liegt derzeit nur als <strong>Entwurf</strong> vor und ist noch nicht juristisch geprüft; derselbe Hinweis steht oben auf dieser Seite und in der App.
+< The end-user license agreement (EULA) must be accepted during installation. The Windows script <code>install.ps1</code> shows it before installing and asks in the terminal (or in advance with <code>-AcceptEula</code>), the macOS script <code>install.sh</code> asks in the terminal (or in advance with <code>--accept-eula</code>), the Linux bundle asks in a configuration dialog (or in advance with <code>--accept-eula</code>). Without acceptance nothing is installed. The EULA is currently only a <strong>draft</strong> and has not been legally reviewed; the same notice appears at the top of this page and in the app.
+
+> Das Skript <code>install.sh</code> fragt zu Beginn das Administrator-Passwort ab (<code>sudo</code>), zeigt den <a href="#eula">Endnutzer-Lizenzvertrag</a> zur Bestätigung, richtet die Dienste als <code>launchd</code>-Dienste ein und installiert das Kommando <code>sovereignmind</code>. Die KI-Modelle werden beim Installieren geladen (<code>huggingface.co</code> muss erreichbar sein). Ohne Netz bleibt die Installation gültig; die Modelle lassen sich später mit <code>sudo sovereignmind models load</code> nachholen.
+< The script <code>install.sh</code> first asks for the administrator password (<code>sudo</code>), shows the <a href="#eula">end-user license agreement</a> for confirmation, sets up the services as <code>launchd</code> services and installs the <code>sovereignmind</code> command. The AI models are downloaded during installation (<code>huggingface.co</code> must be reachable). Without a network the installation stays valid; the models can be added later with <code>sudo sovereignmind models load</code>.
+
+> Deinstallieren
+< Uninstall
+
+> Die macOS-Fassung ist neu und noch nicht vollständig abgenommen: Weboberfläche mit Anmeldung, Dokumente hochladen und Fragen stellen sind auf dem Mac noch nicht durchgetestet. Der Hardware-Agent (Tray-App) gibt es nur unter Windows.
+< The macOS version is new and not yet fully accepted: web interface with sign-in, uploading documents and asking questions have not been fully tested on the Mac. The hardware agent (tray app) exists only on Windows.
+
+> Empfohlen: 16&nbsp;GB Arbeitsspeicher (Unified Memory). Mit 8&nbsp;GB läuft es, aber Antworten können langsam sein; der Installer weist darauf hin.
+< Recommended: 16&nbsp;GB of memory (unified memory). It runs with 8&nbsp;GB, but answers can be slow; the installer points this out.
+
+> Für Macs mit Apple Silicon (M1 oder neuer). Es gibt keinen Einzeiler: Das Archiv ist nicht signiert oder notarisiert (kein Apple-Developer-Konto). Wird es mit <code>curl</code> im Terminal geladen, trägt es kein Quarantäne-Merkmal und Gatekeeper fragt nicht nach. Terminal öffnen und der Reihe nach ausführen:
+< For Macs with Apple Silicon (M1 or newer). There is no one-liner: the archive is not signed or notarized (no Apple Developer account). If it is downloaded with <code>curl</code> in the terminal, it carries no quarantine flag and Gatekeeper does not ask. Open a terminal and run in order:
+
+> Im entpackten Ordner: <code>sudo bash uninstall.sh</code> entfernt Dienste und Programme, Ihre Daten bleiben. <code>--purge</code> löscht zusätzlich Daten, Konfiguration und den Dienstbenutzer.
+< In the extracted folder: <code>sudo bash uninstall.sh</code> removes services and programs, your data stays. <code>--purge</code> also deletes data, configuration and the service user.
+
+> Installation und Download wie oben unter Windows, Linux bzw. macOS. Den <a href="#eula">Endnutzer-Lizenzvertrag</a> bestätigen Sie zweimal: im Installer und in der App, beim Start der Demo bzw. bei der Einrichtung.
+< Installation and download as above under Windows, Linux or macOS. You confirm the <a href="#eula">end-user license agreement</a> twice: in the installer and in the app, when starting the demo or during setup.
+
+> macOS
+< macOS
+
+> Minimal: Archiv laden, prüfen, installieren
+< Minimal: download, verify, install the archive
+
+> Platz: ca. 6&nbsp;GB frei, dazu ca. 11&nbsp;GB für die Modelle
+< Space: about 6&nbsp;GB free, plus about 11&nbsp;GB for the models
+
+> SovereignMind installieren: ein Befehl für Windows und Linux, macOS per Archiv, ohne Docker.
+< Install SovereignMind: one command for Windows and Linux, macOS via archive, without Docker.
+
+> Wie unter Linux installiert das Paket das Kommando <code>sovereignmind</code> (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Befehle mit Rechtebedarf rufen selbst <code>sudo</code> auf; die Befehlstabelle steht im Linux-Reiter.
+< As on Linux, the package installs the <code>sovereignmind</code> command (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Commands that need privileges call <code>sudo</code> themselves; the command table is in the Linux tab.
+

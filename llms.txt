@@ -1,6 +1,6 @@
 # SovereignMind
 
-> SovereignMind ist ein selbst gehosteter KI-Assistent für Firmendokumente: Sprachmodell, Dokumentensuche und Datenbank laufen auf eigener Hardware, ohne Anbindung an Cloud-KI. Antworten verweisen auf das Originaldokument. Zielgruppe ist der Mittelstand im DACH-Raum mit sensiblen Dokumenten.
+> SovereignMind ist ein selbst gehosteter KI-Assistent für Firmendokumente: Sprachmodell, Dokumentensuche und Datenbank laufen standardmäßig auf eigener Hardware, ohne Anbindung an Cloud-KI; der Betreiber kann die KI bewusst auf einen eigenen Server im Haus oder, ausdrücklich freigegeben, zu einem Cloud-Anbieter legen. Antworten verweisen auf das Originaldokument. Zielgruppe ist der Mittelstand im DACH-Raum mit sensiblen Dokumenten.
 
 Stand: November 2026. Grenze: SovereignMind wird derzeit nur als Demo zur Erprobung bereitgestellt (24 Stunden, ohne Lizenzschlüssel, nur auf dem eigenen Rechner). Produktivbetrieb ist nicht gestattet, ob und wann Lizenzen angeboten werden, ist offen. Es gibt keinen Preis.
 
@@ -8,7 +8,7 @@ Stand: November 2026. Grenze: SovereignMind wird derzeit nur als Demo zur Erprob
 
 - [Produkt](https://sovereignmind-deutschland.github.io/sovereignmind-website/): Funktionen, Architektur, Betrieb im Alltag
 - [Schnellstart](https://sovereignmind-deutschland.github.io/sovereignmind-website/schnellstart.html): sieben Schritte von der Installation bis zur ersten belegten Antwort
-- [Was ist ein On-Premise-KI-Assistent?](https://sovereignmind-deutschland.github.io/sovereignmind-website/on-premise-ki.html): Begriff, DSGVO und Schatten-IT, Entscheidungshilfe lokal oder Cloud (keine Rechtsberatung)
+- [Was ist ein On-Premise-KI-Assistent?](https://sovereignmind-deutschland.github.io/sovereignmind-website/on-premise-ki.html): Begriff, DSGVO und Schatten-IT, Entscheidungshilfe lokal, eigener Server oder Cloud, Antwortstufen (keine Rechtsberatung)
 - [Vergleich](https://sovereignmind-deutschland.github.io/sovereignmind-website/vergleich.html): lokal gegenüber Cloud-Lizenzen und selbstgebautem Cloud-Chat, Kostenbeispiel mit Annahmen, Quellen und Stand
 - [Wissenspakete](https://sovereignmind-deutschland.github.io/sovereignmind-website/wissenspakete.html): Katalog vorverarbeiteter Wissenspakete, zum Beispiel deutsche Gesetze
 - [Download und Demo](https://sovereignmind-deutschland.github.io/sovereignmind-website/download.html): Installation unter Windows und Linux mit einem Befehl (`irm …/install.ps1 | iex` bzw. `curl -fsSL …/install.sh | sh`, minimale Variante aus dem GitHub-Release, Skripte vorab lesbar), Demo-Grenzen
@@ -17,13 +17,13 @@ Stand: November 2026. Grenze: SovereignMind wird derzeit nur als Demo zur Erprob
 ## English
 
 - [Product](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/): features, architecture, day-to-day operation
-- [What is an on-premises AI assistant?](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/on-premise-ki.html): concept, GDPR and shadow IT, decision aid local or cloud (not legal advice)
+- [What is an on-premises AI assistant?](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/on-premise-ki.html): concept, GDPR and shadow IT, decision aid local, own server or cloud, answer levels (not legal advice)
 - [Quickstart](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/schnellstart.html): seven steps from installation to the first sourced answer
 - [Comparison](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/vergleich.html): local versus cloud licenses and a self-built cloud chat, cost example with assumptions, sources and date
 - [Download and demo](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/download.html): installation on Windows and Linux with one command, demo limits
 - [API](https://sovereignmind-deutschland.github.io/sovereignmind-website/en/api.html): interface documentation (endpoint reference in German)
 
-English summary: SovereignMind is a self-hosted AI assistant for company documents; language model, document search and database run on your own hardware, with no connection to cloud AI. Answers link to the original document. It is currently provided as a demo only (24 hours, no license key, own machine only); production use is not permitted, and whether licenses will be offered is open. There is no price.
+English summary: SovereignMind is a self-hosted AI assistant for company documents; language model, document search and database run on your own hardware by default, with no connection to cloud AI; the operator can deliberately place the AI on their own server in the building or, explicitly approved, with a cloud provider. Answers link to the original document. It is currently provided as a demo only (24 hours, no license key, own machine only); production use is not permitted, and whether licenses will be offered is open. There is no price.
 
 ## Hinweise
 

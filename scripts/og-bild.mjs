@@ -24,8 +24,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect x="0" y="618" width="1200" height="12" fill="#2dd4bf"/>
   <image x="90" y="150" width="150" height="150" href="data:image/svg+xml;base64,${logo}"/>
   <text x="270" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="700" fill="#eaf0f8">SovereignMind</text>
-  <text x="90" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#eaf0f8">Der KI-Assistent, der Ihre Daten</text>
-  <text x="90" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#2dd4bf">nie verlässt.</text>
+  <text x="90" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#eaf0f8">Der KI-Assistent, bei dem Ihre Daten</text>
+  <text x="90" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#2dd4bf">standardmäßig im Haus bleiben.</text>
   <text x="90" y="550" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#9fb0c6">On-Premise für den DACH-Mittelstand · Demo zum Ausprobieren</text>
 </svg>`;
 await sharp(Buffer.from(svg)).png().toFile(join(root, 'assets/og-image.png'));

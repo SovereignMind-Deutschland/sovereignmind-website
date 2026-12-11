@@ -19,10 +19,10 @@
     <img src="../assets/logo-outline.svg" alt="SovereignMind Logo">
     <div>
       <h1>SovereignMind</h1>
-      <p class="lead">DSGVO-konformer RAG-Chat-Assistent, der komplett lokal beim Kunden läuft.</p>
+      <p class="lead">RAG-Chat-Assistent, der standardmäßig komplett lokal beim Kunden läuft. Die KI-Anbindung wählt der Betreiber.</p>
     </div>
   </div>
-  <div class="pills"><span class="pill">Keine Cloud-API</span><span class="pill">Quellenbelege im Chat</span><span class="pill">Multi-Tenant</span></div>
+  <div class="pills"><span class="pill">Im Standard keine Cloud-API</span><span class="pill">Quellenbelege im Chat</span><span class="pill">Multi-Tenant</span></div>
 </section>
 
 <!-- 2 Problem -->
@@ -39,8 +39,8 @@
 
 <!-- 3 Lösung -->
 <section class="slide statement" data-title="Die Lösung">
-  <h2>Kein Dokument, keine Anfrage verlässt das lokale Netz.</h2>
-  <p class="sub">Schlüsselfertig, selbst gehostet, auf der Hardware des Kunden.</p>
+  <h2>Im Standard verlässt kein Dokument und keine Anfrage das lokale Netz.</h2>
+  <p class="sub">Schlüsselfertig, selbst gehostet, auf der Hardware des Kunden. Abweichungen entscheidet der Betreiber bewusst.</p>
 </section>
 
 <!-- 4 Architektur -->
@@ -61,12 +61,24 @@
   </div>
 </section>
 
+<!-- 4a KI-Anbindung -->
+<section class="slide" data-title="KI-Anbindung" style="gap:28px">
+  <div class="head"><h2>Ihre KI, Ihre Wahl</h2></div>
+  <p class="lead">Standardmäßig bleibt alles auf Ihrem Server. Der Betreiber entscheidet, wo die KI läuft.</p>
+  <div class="row">
+    <div class="card"><p class="num sm">1</p><h3 class="w">Auf diesem Server</h3><p>Der Standard. Chat und Embeddings laufen lokal, nichts geht ins Internet.</p></div>
+    <div class="card"><p class="num sm">2</p><h3 class="w">KI-Server im Haus</h3><p>Anwendung und KI auf getrennten Rechnern im eigenen Netz, mit Zugriffstoken und TLS.</p></div>
+    <div class="card"><p class="num sm">3</p><h3 class="w">Cloud (optional)</h3><p>Nur der Chat, ab Werk gesperrt. Freigabe durch einen Admin mit Protokoll und Notausschalter. Embeddings bleiben immer lokal.</p></div>
+  </div>
+  <p class="lead">Fragen, Verlauf und gefundene Quellenauszüge gehen bei Cloud an den Anbieter; sensible Dokumente lassen sich davon ausnehmen. Die Cloud-Option ist noch nicht zum Einsatz freigegeben.</p>
+</section>
+
 <!-- 5 Datenflüsse -->
 <section class="slide alt" data-title="Datenflüsse">
   <div class="head"><h2>Vom Dokument zur belegten Antwort</h2></div>
   <div class="row">
     <div class="card"><p class="num sm">1</p><h3 class="w">Ingestion</h3><p>Upload, Parsing mit Docling, Chunking, Embedding, Speichern in Qdrant. Duplikate erkennt ein Inhalts-Hash.</p></div>
-    <div class="card"><p class="num sm">2</p><h3 class="w">Query</h3><p>Frage embedden, Qdrant-Suche, Prompt mit Treffern, Streaming-Antwort auf Deutsch mit klickbaren Quellenzitaten.</p></div>
+    <div class="card"><p class="num sm">2</p><h3 class="w">Query</h3><p>Frage embedden, Qdrant-Suche, Prompt mit Treffern, Streaming-Antwort auf Deutsch mit klickbaren Quellenzitaten. Antwortstufen: Aus, Interpretation, Frei.</p></div>
     <div class="card"><p class="num sm">3</p><h3 class="w">Sprache</h3><p>Antworten per Qwen3-TTS vorlesen; Diktat über das Betriebssystem.</p></div>
   </div>
 </section>
@@ -133,7 +145,7 @@
 <section class="slide" data-title="Betrieb">
   <div class="head"><h2>Verwaltung für Admins</h2></div>
   <div class="row">
-    <div class="card"><h3>Multi-Tenant</h3><p>Eigenes Branding je Unternehmen, Rollen Admin und Member, Lizenz als signiertes Token.</p></div>
+    <div class="card"><h3>Multi-Tenant</h3><p>Eigenes Branding je Unternehmen, Benutzerrollen mit einstellbaren Rechten, Lizenz als signiertes Token.</p></div>
     <div class="card"><h3>Dokumente</h3><p>Kategorien und Verarbeitungsstatus pro Dokument, Sprung vom Fehler zum Log-Eintrag.</p></div>
     <div class="card"><h3>HTTPS</h3><p>Interne CA, Let's Encrypt oder mitgeliefertes Wildcard-Zertifikat ohne Browserwarnung; Chat und Admin unter eigenen Namen.</p></div>
     <div class="card"><h3>Statistik, Hardware</h3><p>Anonyme Nutzungsdaten mit CSV-Export, Log-Ansicht, Dashboard für CPU, RAM, GPU.</p></div>
@@ -213,7 +225,7 @@
 <section class="slide statement split" data-title="Zusammenfassung">
   <div class="stmt-body">
     <h2>Datenhoheit als Produkt</h2>
-    <ul><li>RAG-Chat mit Quellenbelegen, komplett lokal</li><li>Konfigurierbare Assistenten mit Avatar und Stimme, API-Anbindung</li><li>Multi-Tenant, Rollen, Offline-Lizenz, Admin-Bereich</li><li>Funktional umgesetzt, nativer Installer für Windows und Linux</li></ul>
+    <ul><li>RAG-Chat mit Quellenbelegen, im Standard komplett lokal; KI-Anbindung wählbar</li><li>Konfigurierbare Assistenten mit Avatar und Stimme, API-Anbindung</li><li>Multi-Tenant, Rollen, Offline-Lizenz, Admin-Bereich</li><li>Funktional umgesetzt, nativer Installer für Windows und Linux</li></ul>
   </div>
   <div class="end-foot"><span>SovereignMind, On-Premise KI-Gateway für den DACH-Mittelstand</span><img src="../assets/logo.svg" alt=""></div>
 </section>

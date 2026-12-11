@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://sovereignmind-deutschland.github.io/sovereignmind-website/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SovereignMind: the AI assistant that never lets your data leave">
+  <meta property="og:image:alt" content="SovereignMind: The AI assistant whose data stays in your building by default">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SovereignMind – on-premises AI assistant">
   <meta name="twitter:description" content="AI assistant for your company documents: runs on your own hardware and answers with a source citation. A demo to try out, for small and mid-sized businesses in Germany, Austria and Switzerland.">
@@ -86,8 +86,8 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="pill">Runs on your own hardware</p>
-            <h1>The AI assistant that <em>never lets</em> your data leave.</h1>
-            <p>Ask your own documents. The answer comes with a source citation, and the AI runs on your hardware.</p>
+            <h1>The AI assistant whose data <em>stays in your building by default</em>.</h1>
+            <p>Ask your own documents. The answer comes with a source reference, and by default the AI runs on your hardware. Where else it may run is your decision.</p>
             <div class="actions">
               <a class="btn" href="download.html#demo">Try the demo</a> <a class="btn ghost" href="schnellstart.html">Quickstart</a>
             </div>
@@ -111,8 +111,8 @@
     <div class="trust">
       <div class="wrap">
         <ul aria-label="Key facts">
-          <li>No cloud AI connection</li>
-          <li>Models run locally</li>
+          <li>No cloud AI connection by default</li>
+          <li>Models run locally by default</li>
           <li>Roles and permissions</li>
           <li>Source citation in every answer</li>
           <li>Runs as a service, without Docker</li>
@@ -124,11 +124,24 @@
       <div class="wrap">
         <h2>Why local?</h2>
         <ol class="reasons">
-          <li><h3>Your data stays in-house.</h3><p>No connection to cloud AI.</p></li>
+          <li><h3>Your data stays in the building by default.</h3><p>No connection to cloud AI unless you explicitly approve it.</p></li>
           <li><h3>Every answer names its source.</h3><p>Clickable in the original document.</p></li>
           <li><h3>Runs as a background service.</h3><p>Without Docker, with a tray app or a command.</p></li>
         </ol>
         <p class="more"><a href="on-premise-ki.html#einsatz">What would you use it for?</a> · <a href="vergleich.html">Local or cloud?</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="ki-wahl">
+      <div class="wrap">
+        <h2>Your AI, your choice</h2>
+        <p class="lead">By default, everything stays on your server. You decide whether the AI runs on your own server in the building or, deliberately and traceably, at a cloud provider.</p>
+        <ul class="features">
+          <li><h3>On this machine</h3><p>The default. Nothing goes to the internet.</p></li>
+          <li><h3>Own AI server in the building</h3><p>Application and AI on separate machines, secured with an access token and TLS.</p></li>
+          <li><h3>Cloud provider (optional)</h3><p>Locked by default. Only an admin can approve it, with a log entry and an emergency off switch. Not yet released for use.</p></li>
+        </ul>
+        <p class="more"><a href="on-premise-ki.html#ki-wahl">The three options compared</a></p>
       </div>
     </section>
 
@@ -151,7 +164,8 @@
         <ul class="features">
           <li><h3>Questions to documents</h3><p>Answers with a link to the original.</p></li>
           <li><h3>Local AI</h3><p>The model is chosen by available graphics memory.</p></li>
-          <li><h3>Roles and permissions</h3><p>Admin and member, custom branding.</p></li>
+          <li><h3>Answer levels</h3><p>Off, Interpretation or Free: you decide how far the assistant may go beyond the sources.</p></li>
+          <li><h3>Roles and permissions</h3><p>User roles with adjustable permissions (answer level, tools, upload, speech), custom branding.</p></li>
           <li><h3>Assistants</h3><p>Role, character, avatar and voice for each assistant.</p></li>
           <li><h3>Connect systems</h3><p>HTTP interfaces as tools, read-only.</p></li>
           <li><h3>Knowledge packages</h3><p>Laws and regulations, ready to install: <span data-count="22">22</span> packages in the catalog.</p></li>
@@ -163,7 +177,7 @@
     <section class="block calm" id="ansehen">
       <div class="wrap">
         <h2>Watch</h2>
-        <p class="lead">Full-length version: a tour in eleven minutes, sample data, with German subtitles.</p>
+        <p class="lead">Long version: a tour in eleven minutes, sample data, with German subtitles.</p>
         <figure class="video">
           <video controls preload="none" playsinline poster="../assets/video/sovereignmind-demo-poster.webp" width="1920" height="1080">
             <source src="../assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="../assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video. <a href="../assets/video/sovereignmind-demo.mp4">Download the video (MP4, 41 MB)</a>.
