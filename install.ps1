@@ -1335,7 +1335,7 @@ public static class SmArchive
                         default { "Nicht alle KI-Modelle konnten geladen werden (Internet, Proxy oder Firewall? Freigabe fuer huggingface.co)." }
                     }
                     Write-Warning $hint
-                    Write-Host "Die Installation ist trotzdem fertig. Bis die Modelle geladen sind, kann SovereignMind keine Fragen beantworten: im Admin-Bereich erscheint ein Hinweis mit der Schaltflaeche 'Jetzt laden' (oder unter Einstellungen > Lokale Modelle)."
+                    Write-Host "Die Installation ist trotzdem fertig. Bis die Modelle geladen sind, kann SovereignMind keine Fragen beantworten: im Admin-Bereich erscheint ein Hinweis mit der Schaltflaeche 'Jetzt laden' (oder unter KI-Einstellungen > KI, Abschnitt Lokale Modelle)."
                     if ((Flag "Strict") -and $outcome -ne "skipped") { $global:LASTEXITCODE = 15; return }
                 }
             }

@@ -319,8 +319,8 @@
 > Die Signatur wird gerade eingeführt. Solange hier kein öffentlicher Schlüssel steht, haben die Releases noch keine Signatur, und die Einzeiler prüfen nur die Prüfsummen.
 < The signature is being introduced. As long as no public key is shown here, the releases are not yet signed and the one-liners only check the checksums.
 
-> Die Sprachausgabe läuft standardmäßig auf der CPU. Für die Grafikkarte wählen Sie im Admin-Bereich „Voice“; die GPU-Unterstützung (PyTorch, ca.&nbsp;4 GB bei NVIDIA, ca.&nbsp;5 GB bei AMD) lädt der Admin dort bei Bedarf nach. Das größere 14B-Chat-Modell lädt der Admin ebenfalls selbst (Admin-Bereich, Lokale Modelle).
-< Speech output runs on the CPU by default. To use the graphics card, choose “Voice” in the admin area; the admin downloads GPU support (PyTorch, about&nbsp;4 GB on NVIDIA, about&nbsp;5 GB on AMD) there when needed. The admin also loads the larger 14B chat model themselves (admin area, local models).
+> Die Sprachausgabe läuft standardmäßig auf der CPU. Für die Grafikkarte wählen Sie im Admin-Bereich unter „KI-Einstellungen → KI“ den Abschnitt „Sprache“; die GPU-Unterstützung (PyTorch, ca.&nbsp;4 GB bei NVIDIA, ca.&nbsp;5 GB bei AMD) lädt der Admin dort bei Bedarf nach. Das größere 14B-Chat-Modell lädt der Admin ebenfalls selbst (Admin-Bereich, „KI-Einstellungen → KI“, Abschnitt „Lokale Modelle“).
+< Speech output runs on the CPU by default. To use the graphics card, open “AI settings → AI” in the admin area and choose the “Speech” section; the admin downloads GPU support (PyTorch, about&nbsp;4 GB on NVIDIA, about&nbsp;5 GB on AMD) there when needed. The admin also loads the larger 14B chat model themselves (admin area, “AI settings → AI”, “Local models” section).
 
 > Die Weboberfläche ist standardmäßig an. <code>--no-frontend</code> bei der Installation oder später <code>sudo sovereignmind frontend off</code> schaltet sie ab (<code>on</code> schaltet sie wieder ein); dann ist nur die API erreichbar.
 < The web interface is on by default. <code>--no-frontend</code> during installation, or later <code>sudo sovereignmind frontend off</code>, turns it off (<code>on</code> turns it back on); then only the API is reachable.
@@ -1477,8 +1477,8 @@
 > Alternativ als Setup-Datei: <a href="download.html">Download-Seite</a>.
 < Alternatively as a setup file: <a href="download.html">download page</a>.
 
-> Beim ersten Aufruf wählen Sie „Demo starten“. Nach der Einrichtung melden sich alle Konten, auch der Admin, mit E-Mail und Passwort an. Als Admin laden Sie im Tab „Lokale Modelle“ die KI-Modelle, falls der Installer das nicht schon getan hat.
-< On first launch, choose “Start demo”. After setup, all accounts, including the admin, sign in with email and password. As admin, load the AI models in the “Local models” tab if the installer has not already done so.
+> Beim ersten Aufruf wählen Sie „Demo starten“. Nach der Einrichtung melden sich alle Konten, auch der Admin, mit E-Mail und Passwort an. Als Admin laden Sie unter „KI-Einstellungen → KI“ im Abschnitt „Lokale Modelle“ die KI-Modelle, falls der Installer das nicht schon getan hat.
+< On first launch, choose “Start demo”. After setup, all accounts, including the admin, sign in with email and password. As admin, load the AI models under “AI settings → AI” in the “Local models” section if the installer has not already done so.
 
 > Die Demo läuft 24 Stunden ohne Lizenzschlüssel, nur auf Ihrem Rechner (<code>http://localhost:5043</code>). Zugangsdaten und Grenzen: <a href="download.html#demo">Demo</a>.
 < The demo runs for 24 hours without a license key, on your own machine only (<code>http://localhost:5043</code>). Credentials and limits: <a href="download.html#demo">demo</a>.
