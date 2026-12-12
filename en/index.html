@@ -177,12 +177,171 @@
     <section class="block calm" id="ansehen">
       <div class="wrap">
         <h2>Watch</h2>
-        <p class="lead">Long version: a tour in eleven minutes, sample data, with German subtitles.</p>
-        <figure class="video">
-          <video controls preload="none" playsinline poster="../assets/video/sovereignmind-demo-poster.webp" width="1920" height="1080">
-            <source src="../assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="../assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video. <a href="../assets/video/sovereignmind-demo.mp4">Download the video (MP4, 41 MB)</a>.
-          </video>
-        </figure>
+        <p class="lead">Short episodes of two minutes at most, sample data. The videos are in German, with German subtitles.</p>
+        <div class="folgen" data-folgen>
+          <figure class="video">
+            <video controls preload="none" playsinline src="../assets/video/demo/01-frage-antwort.mp4" poster="../assets/video/demo/01-frage-antwort.webp" width="1920" height="1080">
+              <track kind="subtitles" src="../assets/video/demo/01-frage-antwort.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video.
+            </video>
+          </figure>
+          <div class="folge-info" aria-live="polite">
+            <div class="folge-kopf">
+              <div data-info-nr>1</div>
+              <div data-info-name>Question and answer with source</div>
+              <div data-info-dauer data-dauer="01-frage-antwort">1:07</div>
+            </div>
+            <p data-info-nutzen>Every answer comes with a source you can check yourself.</p>
+          </div>
+          <p class="folge-weiter"><button type="button" class="btn secondary" data-weiter hidden>Next episode</button></p>
+          <div class="tabs" role="tablist" aria-label="Choose season" data-staffeln hidden>
+            <button type="button" class="tab" role="tab" id="tab-staffel-chat" aria-controls="staffel-chat" aria-selected="true">In the chat</button>
+            <button type="button" class="tab" role="tab" id="tab-staffel-verwaltung" aria-controls="staffel-verwaltung" aria-selected="false" tabindex="-1">Administration</button>
+          </div>
+          <div class="folgen-leiste">
+            <button type="button" class="pfeil" data-schritt="-1" aria-label="Previous episode" hidden>‹</button>
+            <div class="staffeln">
+          <div class="staffel" id="staffel-chat">
+            <h3>In the chat</h3>
+            <ol class="leiste">
+              <li>
+                <a href="../assets/video/demo/01-frage-antwort.mp4" data-folge="01-frage-antwort">
+                  <img src="../assets/video/demo/01-frage-antwort.webp" alt="Episode 1" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Question and answer with source</div>
+                  <div class="folge-dauer" data-dauer="01-frage-antwort">1:07</div>
+                  <div class="folge-nutzen" hidden>Every answer comes with a source you can check yourself.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/02-verlauf.mp4" data-folge="02-verlauf">
+                  <img src="../assets/video/demo/02-verlauf.webp" alt="Episode 2" width="640" height="360" loading="lazy">
+                  <div class="folge-name">History and follow-up questions</div>
+                  <div class="folge-dauer" data-dauer="02-verlauf">0:51</div>
+                  <div class="folge-nutzen" hidden>Conversations stay easy to find and keep their context.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/03-assistenten.mp4" data-folge="03-assistenten">
+                  <img src="../assets/video/demo/03-assistenten.webp" alt="Episode 3" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Assistants</div>
+                  <div class="folge-dauer" data-dauer="03-assistenten">1:06</div>
+                  <div class="folge-nutzen" hidden>The right assistant for every task.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/04-dokument-im-chat.mp4" data-folge="04-dokument-im-chat">
+                  <img src="../assets/video/demo/04-dokument-im-chat.webp" alt="Episode 4" width="640" height="360" loading="lazy">
+                  <div class="folge-name">A document in the chat</div>
+                  <div class="folge-dauer" data-dauer="04-dokument-im-chat">0:46</div>
+                  <div class="folge-nutzen" hidden>Check a file quickly without filing it.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/05-diktat-darstellung.mp4" data-folge="05-diktat-darstellung">
+                  <img src="../assets/video/demo/05-diktat-darstellung.webp" alt="Episode 5" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Dictation</div>
+                  <div class="folge-dauer" data-dauer="05-diktat-darstellung">0:34</div>
+                  <div class="folge-nutzen" hidden>Speak instead of typing.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/06-einstellungen.mp4" data-folge="06-einstellungen">
+                  <img src="../assets/video/demo/06-einstellungen.webp" alt="Episode 6" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Personal settings</div>
+                  <div class="folge-dauer" data-dauer="06-einstellungen">1:05</div>
+                  <div class="folge-nutzen" hidden>Everyone manages their own account.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/07-telefon.mp4" data-folge="07-telefon">
+                  <img src="../assets/video/demo/07-telefon.webp" alt="Episode 7" width="640" height="360" loading="lazy">
+                  <div class="folge-name">On the phone</div>
+                  <div class="folge-dauer" data-dauer="07-telefon">0:40</div>
+                  <div class="folge-nutzen" hidden>The same answer with its source, also on the go in the company network.</div>
+                </a>
+              </li>
+            </ol>
+          </div>
+          <div class="staffel" id="staffel-verwaltung">
+            <h3>Administration</h3>
+            <ol class="leiste">
+              <li>
+                <a href="../assets/video/demo/08-uebersicht.mp4" data-folge="08-uebersicht">
+                  <img src="../assets/video/demo/08-uebersicht.webp" alt="Episode 8" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Overview and load</div>
+                  <div class="folge-dauer" data-dauer="08-uebersicht">1:13</div>
+                  <div class="folge-nutzen" hidden>You see how busy the system is and what is being asked.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/09-erscheinungsbild.mp4" data-folge="09-erscheinungsbild">
+                  <img src="../assets/video/demo/09-erscheinungsbild.webp" alt="Episode 9" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Your look</div>
+                  <div class="folge-dauer" data-dauer="09-erscheinungsbild">0:53</div>
+                  <div class="folge-nutzen" hidden>The interface carries your name.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/10-benutzer.mp4" data-folge="10-benutzer">
+                  <img src="../assets/video/demo/10-benutzer.webp" alt="Episode 10" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Users and roles</div>
+                  <div class="folge-dauer" data-dauer="10-benutzer">1:23</div>
+                  <div class="folge-nutzen" hidden>You decide who may do what.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/11-dokumente.mp4" data-folge="11-dokumente">
+                  <img src="../assets/video/demo/11-dokumente.webp" alt="Episode 11" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Adding documents</div>
+                  <div class="folge-dauer" data-dauer="11-dokumente">1:15</div>
+                  <div class="folge-nutzen" hidden>From file to cited answer in one workflow.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/12-pakete-schnittstellen.mp4" data-folge="12-pakete-schnittstellen">
+                  <img src="../assets/video/demo/12-pakete-schnittstellen.webp" alt="Episode 12" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Knowledge packages and connectors</div>
+                  <div class="folge-dauer" data-dauer="12-pakete-schnittstellen">0:42</div>
+                  <div class="folge-nutzen" hidden>Knowledge can also come ready-made or from connected systems.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/13-assistenten-vorlagen.mp4" data-folge="13-assistenten-vorlagen">
+                  <img src="../assets/video/demo/13-assistenten-vorlagen.webp" alt="Episode 13" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Setting up assistants and templates</div>
+                  <div class="folge-dauer" data-dauer="13-assistenten-vorlagen">1:41</div>
+                  <div class="folge-nutzen" hidden>You decide how the assistants answer.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/14-modell-stimme.mp4" data-folge="14-modell-stimme">
+                  <img src="../assets/video/demo/14-modell-stimme.webp" alt="Episode 14" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Model and voice</div>
+                  <div class="folge-dauer" data-dauer="14-modell-stimme">0:48</div>
+                  <div class="folge-nutzen" hidden>You decide where the AI runs.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/15-netzwerk-token.mp4" data-folge="15-netzwerk-token">
+                  <img src="../assets/video/demo/15-netzwerk-token.webp" alt="Episode 15" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Network and API tokens</div>
+                  <div class="folge-dauer" data-dauer="15-netzwerk-token">0:48</div>
+                  <div class="folge-nutzen" hidden>Only approved devices and programs get access.</div>
+                </a>
+              </li>
+              <li>
+                <a href="../assets/video/demo/16-lizenz-betrieb.mp4" data-folge="16-lizenz-betrieb">
+                  <img src="../assets/video/demo/16-lizenz-betrieb.webp" alt="Episode 16" width="640" height="360" loading="lazy">
+                  <div class="folge-name">Licence, logs, support</div>
+                  <div class="folge-dauer" data-dauer="16-lizenz-betrieb">1:32</div>
+                  <div class="folge-nutzen" hidden>Operation, licence and help are in the same interface.</div>
+                </a>
+              </li>
+            </ol>
+          </div>
+            </div>
+            <button type="button" class="pfeil" data-schritt="1" aria-label="Next episode" hidden>›</button>
+          </div>
+        </div>
         <div class="shots" data-gallery data-limit="3">
           <figure class="shot">
             <a href="../assets/screenshots/standard/light/chat.webp" target="_blank" rel="noopener"><img src="../assets/screenshots/standard/light/chat.webp" alt="Chat mit Antwort und Quellenangabe" width="1440" height="900" loading="lazy"></a>

@@ -4,7 +4,7 @@ Statische Seite ohne Build-Schritt, ausgeliefert über GitHub Pages.
 
 | Seite | Inhalt |
 | --- | --- |
-| `index.html` | Produkt, Funktionen, Assistenten, Architektur, **Betrieb im Alltag** (Tray-App, Linux-Kommando `sovereignmind` mit Mock von `status`), **Demo-Video** (`assets/video/`: MP4, Titelbild, deutsche Untertitel als VTT), Screenshots, Kontakt |
+| `index.html` | Produkt, Funktionen, Assistenten, Architektur, **Betrieb im Alltag** (Tray-App, Linux-Kommando `sovereignmind` mit Mock von `status`), **Demo-Folgen** 01 bis 16 als Karussell (`assets/video/demo/`: je MP4, Vorschaubild, deutsche Untertitel als VTT; erzeugt mit `node scripts/demo-video-website.mjs` im Support-Repo, `#folge-05` verlinkt eine Folge), Screenshots, Kontakt |
 | `install.sh`, `install.ps1` | Skripte der Einzeiler (`curl -fsSL …/install.sh \| sh`, `irm …/install.ps1 \| iex`); **Kopie** aus dem Hauptprojekt, nicht von Hand ändern (siehe Pflege) |
 | `schnellstart.html` | Schnellstart in sieben Schritten (Voraussetzungen, Installieren, Demo und Modelle, Dokumente, erste Frage, Anpassen, Weiter) mit Fortschrittsanzeige, Kopier-Knöpfen und HowTo-Schema; englisch `en/schnellstart.html`; Test `tests/schnellstart.test.mjs` |
 | `download.html` | Installation für Windows, Linux und macOS (Reiter; macOS ohne Einzeiler: Archiv laden, prüfen, `install.sh`): Einzeiler für die minimale Variante (aus dem GitHub-Release), **Demo** (eine Software, Wahl beim ersten Start; ohne Lizenz, 24 Stunden, nur localhost; Abschnitt `#demo`), Prüfsummen der aktuellen Version, Update, Befehlsübersicht des Linux-Kommandos |
@@ -22,7 +22,7 @@ Deutsch ist die Quelle und bleibt unter der Wurzel-URL; die englischen Seiten li
 - **Skripte:** `assets/theme.js` setzt `window.SM` (`en`, `root`, `t(de, en)`); `en/` hat `<html lang="en" data-root="../">`. Texte in `app.js`, `demo.js`, `vergleich.js` kommen über `SM.t(...)`, Pfade über `SM.root`. Englische Zusatzfelder der Kostendaten: `typ_en`, `text_en` in `assets/kosten.json`.
 - **Umschalter:** zwei Links in der Navigation, führen zur gleichen Seite der anderen Sprache; auf Seiten ohne englische Fassung ist EN ausgegraut (`<span class="lang-off" aria-disabled="true">`, Hinweis „Only available in German“). Keine Zwangsumleitung, keine Cookies, keine Abfrage der Browsersprache.
 - **Neue Seite oder neuer Text:** deutsch schreiben, `node scripts/build-i18n.mjs --missing`, Einträge in `i18n/en.txt` ergänzen, dann `node scripts/build-i18n.mjs`. Neue englische Seite: in `EN_PAGES` (`scripts/build-i18n.mjs`) eintragen.
-- Bekannte Grenzen: Screenshots und Demo-Video sind deutsch; Sprachproben im Beispiel-Chat sprechen auf der englischen Seite mit der Browser-Stimme; der Endpunkt-Katalog der API-Seite (`openapi.json`, `api-doku.js`) bleibt deutsch.
+- Bekannte Grenzen: Screenshots und Demo-Videos sind deutsch; Sprachproben im Beispiel-Chat sprechen auf der englischen Seite mit der Browser-Stimme; der Endpunkt-Katalog der API-Seite (`openapi.json`, `api-doku.js`) bleibt deutsch.
 
 ## Lokal ansehen
 

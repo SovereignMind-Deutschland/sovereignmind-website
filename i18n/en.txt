@@ -610,9 +610,6 @@
 > <a href="praesentation/index.html">Präsentation mit 18 Folien ansehen</a>
 < <a href="praesentation/index.html">View the presentation with 18 slides (German)</a>
 
-> <source src="assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Ihr Browser kann das Video nicht abspielen. <a href="assets/video/sovereignmind-demo.mp4">Video herunterladen (MP4, 41 MB)</a>.
-< <source src="assets/video/sovereignmind-demo.mp4" type="video/mp4"> <track kind="subtitles" src="assets/video/sovereignmind-demo.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video. <a href="assets/video/sovereignmind-demo.mp4">Download the video (MP4, 41 MB)</a>.
-
 > Benutzerrollen mit einstellbaren Rechten (Antwortstufe, Werkzeuge, Upload, Sprache), eigenes Branding.
 < User roles with adjustable permissions (answer level, tools, upload, speech), custom branding.
 
@@ -753,9 +750,6 @@
 
 > Rollen und Rechte
 < Roles and permissions
-
-> Rundgang in elf Minuten, Beispieldaten, mit deutschen Untertiteln.
-< A tour in eleven minutes, sample data, with German subtitles.
 
 > Schließen
 < Close
@@ -1585,9 +1579,6 @@
 > Keine Anbindung an Cloud-KI, solange Sie sie nicht ausdrücklich freigeben.
 < No connection to cloud AI unless you explicitly approve it.
 
-> Langfassung: Rundgang in elf Minuten, Beispieldaten, mit deutschen Untertiteln.
-< Long version: a tour in eleven minutes, sample data, with German subtitles.
-
 > Modelle laufen im Standard lokal
 < Models run locally by default
 
@@ -1735,3 +1726,161 @@
 > Wie unter Linux installiert das Paket das Kommando <code>sovereignmind</code> (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Befehle mit Rechtebedarf rufen selbst <code>sudo</code> auf; die Befehlstabelle steht im Linux-Reiter.
 < As on Linux, the package installs the <code>sovereignmind</code> command (<code>open</code>, <code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>logs</code>, <code>lan</code>, <code>https</code>, <code>backup</code>, <code>models</code>). Commands that need privileges call <code>sudo</code> themselves; the command table is in the Linux tab.
 
+> Kurze Folgen von höchstens zwei Minuten, Beispieldaten, mit deutschen Untertiteln.
+< Short episodes of two minutes at most, sample data. The videos are in German, with German subtitles.
+
+> <track kind="subtitles" src="assets/video/demo/01-frage-antwort.de.vtt" srclang="de" label="Deutsch" default> Ihr Browser kann das Video nicht abspielen.
+< <track kind="subtitles" src="assets/video/demo/01-frage-antwort.de.vtt" srclang="de" label="Deutsch" default> Your browser cannot play the video.
+
+> Nächste Folge
+< Next episode
+
+> Vorige Folge
+< Previous episode
+
+> Staffel wählen
+< Choose season
+
+> Im Chat
+< In the chat
+
+> Verwaltung
+< Administration
+
+> Folge 1
+< Episode 1
+
+> Frage und Antwort mit Quelle
+< Question and answer with source
+
+> Jede Antwort hat eine Quelle, die Sie selbst prüfen können.
+< Every answer comes with a source you can check yourself.
+
+> Folge 2
+< Episode 2
+
+> Verlauf und Folgefragen
+< History and follow-up questions
+
+> Gespräche bleiben auffindbar und im Zusammenhang.
+< Conversations stay easy to find and keep their context.
+
+> Folge 3
+< Episode 3
+
+> Für jede Aufgabe der passende Assistent.
+< The right assistant for every task.
+
+> Folge 4
+< Episode 4
+
+> Dokument im Chat
+< A document in the chat
+
+> Eine Datei schnell prüfen, ohne sie abzulegen.
+< Check a file quickly without filing it.
+
+> Folge 5
+< Episode 5
+
+> Sprechen statt tippen.
+< Speak instead of typing.
+
+> Folge 6
+< Episode 6
+
+> Persönliche Einstellungen
+< Personal settings
+
+> Jede Person steuert ihr Konto selbst.
+< Everyone manages their own account.
+
+> Folge 7
+< Episode 7
+
+> Auf dem Telefon
+< On the phone
+
+> Dieselbe Antwort mit Quelle, auch unterwegs im Firmennetz.
+< The same answer with its source, also on the go in the company network.
+
+> Folge 8
+< Episode 8
+
+> Überblick und Auslastung
+< Overview and load
+
+> Sie sehen, wie ausgelastet das System ist und was gefragt wird.
+< You see how busy the system is and what is being asked.
+
+> Folge 9
+< Episode 9
+
+> Ihr Erscheinungsbild
+< Your look
+
+> Die Oberfläche trägt Ihren Namen.
+< The interface carries your name.
+
+> Folge 10
+< Episode 10
+
+> Benutzer und Rollen
+< Users and roles
+
+> Sie bestimmen, wer was darf.
+< You decide who may do what.
+
+> Folge 11
+< Episode 11
+
+> Dokumente einspielen
+< Adding documents
+
+> Von der Datei zur zitierten Antwort in einem Ablauf.
+< From file to cited answer in one workflow.
+
+> Folge 12
+< Episode 12
+
+> Wissenspakete und Schnittstellen
+< Knowledge packages and connectors
+
+> Wissen kommt auch fertig oder aus angebundenen Systemen.
+< Knowledge can also come ready-made or from connected systems.
+
+> Folge 13
+< Episode 13
+
+> Assistenten und Vorlagen einrichten
+< Setting up assistants and templates
+
+> Sie bestimmen, wie die Assistenten antworten.
+< You decide how the assistants answer.
+
+> Folge 14
+< Episode 14
+
+> Modell und Stimme
+< Model and voice
+
+> Sie entscheiden, wo die KI läuft.
+< You decide where the AI runs.
+
+> Folge 15
+< Episode 15
+
+> Netzwerk und API-Token
+< Network and API tokens
+
+> Nur freigegebene Geräte und Programme kommen heran.
+< Only approved devices and programs get access.
+
+> Folge 16
+< Episode 16
+
+> Lizenz, Protokolle, Support
+< Licence, logs, support
+
+> Betrieb, Lizenz und Hilfe sind in derselben Oberfläche.
+< Operation, licence and help are in the same interface.

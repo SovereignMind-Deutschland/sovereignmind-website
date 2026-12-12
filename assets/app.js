@@ -126,7 +126,7 @@
   }
 
   // Tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-os]'));
   function select(os, focus) {
     tabs.forEach(function (t) {
       var on = t.dataset.os === os;
@@ -184,6 +184,152 @@
       }
     });
   });
+
+  // Demo-Folgen: ein Player, darunter die Folgen je Staffel. Ohne JS sind beide Listen sichtbar und jeder Link öffnet die MP4-Datei.
+  var folgen = document.querySelector('[data-folgen]');
+  if (folgen) setupFolgen(folgen);
+
+  function setupFolgen(box) {
+    var all = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); };
+    var video = box.querySelector('video');
+    var links = all('a[data-folge]');
+    var seasonTabs = all('[data-staffeln] [role="tab"]');
+    var arrows = all('[data-schritt]');
+    var next = box.querySelector('[data-weiter]');
+    var current = 0;
+
+    function showSeason(id) {
+      seasonTabs.forEach(function (t) {
+        var on = t.getAttribute('aria-controls') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+
+    function setSubtitles(url) {
+      var old = video.querySelector('track');
+      var mode = old.track && old.track.mode;
+      var track = old.cloneNode(false);
+      track.setAttribute('src', url);
+      video.replaceChild(track, old);
+      // Die Wahl „Untertitel an/aus“ der Person bleibt über den Folgenwechsel erhalten.
+      if (track.track && mode && mode !== 'disabled') track.track.mode = mode;
+    }
+
+    // Leiste so verschieben, dass die Folge sichtbar ist, ohne die Seite selbst zu scrollen.
+    function reveal(link) {
+      var strip = link.closest('.leiste');
+      var item = link.parentNode;
+      var left = item.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft) strip.scrollLeft = left;
+      else if (left + item.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = left + item.offsetWidth - strip.clientWidth;
+    }
+
+    function choose(i, play) {
+      var link = links[i];
+      var url = link.getAttribute('href');
+      var base = url.replace(/\.mp4$/, '');
+      if (i !== current) {
+        video.pause();
+        video.poster = base + '.webp';
+        video.src = url;
+        setSubtitles(base + '.de.vtt');
+        current = i;
+      }
+      links.forEach(function (l, n) {
+        if (n === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+      var duration = link.querySelector('.folge-dauer');
+      box.querySelector('[data-info-nr]').textContent = String(i + 1);
+      box.querySelector('[data-info-name]').textContent = link.querySelector('.folge-name').textContent;
+      var shown = box.querySelector('[data-info-dauer]');
+      shown.textContent = duration.textContent;
+      shown.setAttribute('data-dauer', duration.getAttribute('data-dauer'));
+      box.querySelector('[data-info-nutzen]').textContent = link.querySelector('.folge-nutzen').textContent;
+      next.hidden = true;
+      arrows[0].disabled = i === 0;
+      arrows[1].disabled = i === links.length - 1;
+      showSeason(link.closest('.staffel').id);
+      reveal(link);
+      if (play) {
+        var started = video.play();
+        // Verweigert der Browser den Start, bleibt der Player mit dem Titelbild stehen.
+        if (started && started.catch) started.catch(function () {});
+      }
+    }
+
+    function remember(i) { history.replaceState(null, '', '#folge-' + links[i].dataset.folge.slice(0, 2)); }
+
+    function fromHash() {
+      var m = /^#folge-(\d\d)$/.exec(location.hash);
+      if (!m) return false;
+      var i = links.findIndex(function (l) { return l.dataset.folge.indexOf(m[1] + '-') === 0; });
+      if (i < 0) return false;
+      choose(i, false);
+      var section = box.closest('section');
+      section.scrollIntoView();
+      // Beim ersten Laden wächst der Inhalt darüber noch (Beispiel-Chat, Bilder): nach dem Laden erneut anspringen.
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { section.scrollIntoView(); }, { once: true });
+      return true;
+    }
+
+    box.classList.add('js');
+    box.querySelector('[data-staffeln]').hidden = false;
+    arrows.forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        var i = current + Number(b.dataset.schritt);
+        if (links[i]) { choose(i, false); remember(i); }
+      });
+    });
+    all('.staffel').forEach(function (s) {
+      s.setAttribute('role', 'tabpanel');
+      s.setAttribute('aria-labelledby', 'tab-' + s.id);
+    });
+
+    seasonTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showSeason(t.getAttribute('aria-controls')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var other = seasonTabs[(i + 1) % seasonTabs.length];
+        showSeason(other.getAttribute('aria-controls'));
+        other.focus();
+      });
+    });
+
+    links.forEach(function (link, i) {
+      link.addEventListener('click', function (e) {
+        // Strg-, Umschalt- und Mittelklick öffnen die Datei wie gewohnt.
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        choose(i, true);
+        remember(i);
+      });
+      link.addEventListener('keydown', function (e) {
+        var n = i + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0);
+        if (n === i || !links[n]) return;
+        e.preventDefault();
+        choose(n, false);
+        remember(n);
+        links[n].focus({ preventScroll: true });
+      });
+    });
+
+    // Kein Weiterdrehen: Am Ende erscheint nur der Knopf zur nächsten Folge.
+    video.addEventListener('ended', function () { next.hidden = current >= links.length - 1; });
+    video.addEventListener('play', function () { next.hidden = true; });
+    next.addEventListener('click', function () {
+      choose(current + 1, true);
+      remember(current);
+      video.focus();
+    });
+
+    choose(0, false);
+    if (!fromHash()) showSeason('staffel-chat');
+    window.addEventListener('hashchange', fromHash);
+  }
 
   // Screenshot-Galerie mit Lightbox (ohne JS bleibt die statische Auswahl mit Links auf die Originale)
   var gallery = document.querySelector('[data-gallery]');

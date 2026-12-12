@@ -1,9 +1,9 @@
 // Barrierefreiheit der Seiten, statisch geprüft (Plan skills-nutzen-abschluss 4.3 bis 4.5). Aufruf: node --test tests/
-// Sprunglink (WCAG 2.4.1), Textalternativen (1.1.1, leeres alt nur für bewusst dekorative Bilder), Untertitel des
-// Demo-Videos (1.2.2, alle Sprechsätze).
+// Sprunglink (WCAG 2.4.1), Textalternativen (1.1.1, leeres alt nur für bewusst dekorative Bilder), Untertitel der
+// Demo-Folgen (1.2.2) samt Dateien je Folge.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,23 +53,37 @@ test('Hell- und Dunkelvariante der Architekturgrafik haben dieselbe Beschreibung
   assert.equal(dunkel, hell);
 });
 
-test('Demo-Video: deutsche Untertitel mit allen Sprechsätzen', () => {
-  const html = lesen('index.html');
-  assert.match(html, /<track kind="subtitles" src="assets\/video\/sovereignmind-demo\.de\.vtt" srclang="de" label="Deutsch" default>/);
-  const vtt = lesen('assets/video/sovereignmind-demo.de.vtt');
-  assert.match(vtt, /^WEBVTT\n/);
-  const cues = [...vtt.matchAll(/(\d\d):(\d\d):(\d\d)\.(\d{3}) --> (\d\d):(\d\d):(\d\d)\.(\d{3})\n(.+)/g)];
-  // Das Video hat gesprochene Erklärungen (104 Sätze); 10 Kernsätze allein wären zu wenig (Stand vor 2026-11-16).
-  assert.ok(cues.length >= 100, `nur ${cues.length} Untertitel`);
-  const sek = (h, m, s, ms) => Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(ms) / 1000;
-  let ende = 0;
-  for (const c of cues) {
-    const von = sek(c[1], c[2], c[3], c[4]);
-    const bis = sek(c[5], c[6], c[7], c[8]);
-    assert.ok(bis > von, `Untertitel endet vor dem Anfang: ${c[0]}`);
-    assert.ok(von >= ende - 0.001, `Untertitel überlappen: ${c[0]}`);
-    assert.ok(c[9].trim().length > 0, 'leerer Untertitel');
-    ende = bis;
+const FOLGEN = [...lesen('index.html').matchAll(/<a href="(assets\/video\/demo\/[^"]+)\.mp4" data-folge="([^"]+)">/g)].map((m) => ({ pfad: m[1], name: m[2] }));
+
+test('Demo-Folgen 01 bis 16: jede verlinkte Folge hat Video, Vorschaubild und Untertitel; 00 fehlt', () => {
+  assert.deepEqual(FOLGEN.map((f) => f.name.slice(0, 2)), Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(2, '0')));
+  for (const { pfad } of FOLGEN) {
+    for (const endung of ['mp4', 'webp', 'de.vtt']) assert.ok(existsSync(join(root, `${pfad}.${endung}`)), `${pfad}.${endung} fehlt`);
   }
-  assert.ok(ende < 11 * 60, 'Untertitel reichen über das Video hinaus (rund 11 Minuten)');
+  assert.match(lesen('index.html'), /<track kind="subtitles" src="assets\/video\/demo\/01-[^"]+\.de\.vtt" srclang="de" label="Deutsch" default>/);
+});
+
+test('Demo-Folgen: keine Datei über 20 MB und keine verwaisten Dateien', () => {
+  const dateien = readdirSync(join(root, 'assets/video/demo'));
+  assert.equal(dateien.length, FOLGEN.length * 3, 'Dateien ohne verlinkte Folge in assets/video/demo');
+  for (const d of dateien) assert.ok(statSync(join(root, 'assets/video/demo', d)).size <= 20 * 1024 * 1024, `${d} ist größer als 20 MB`);
+});
+
+test('Demo-Folgen: Untertitel sind nicht leer und überlappen nicht', () => {
+  const sek = (h, m, s, ms) => Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(ms) / 1000;
+  for (const { pfad } of FOLGEN) {
+    const vtt = lesen(`${pfad}.de.vtt`).replace(/\r\n/g, '\n');
+    assert.match(vtt, /^WEBVTT\n/, pfad);
+    const cues = [...vtt.matchAll(/(\d\d):(\d\d):(\d\d)\.(\d{3}) --> (\d\d):(\d\d):(\d\d)\.(\d{3})\n(.+)/g)];
+    assert.ok(cues.length > 0, `${pfad}: keine Untertitel`);
+    let ende = 0;
+    for (const c of cues) {
+      const von = sek(c[1], c[2], c[3], c[4]);
+      const bis = sek(c[5], c[6], c[7], c[8]);
+      assert.ok(bis > von, `${pfad}: Untertitel endet vor dem Anfang: ${c[0]}`);
+      assert.ok(von >= ende - 0.001, `${pfad}: Untertitel überlappen: ${c[0]}`);
+      assert.ok(c[9].trim().length > 0, `${pfad}: leerer Untertitel`);
+      ende = bis;
+    }
+  }
 });
